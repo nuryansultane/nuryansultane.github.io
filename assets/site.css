@@ -649,3 +649,18 @@ a.c-row:hover .a .ico{translate:2px -2px}
 .cmd-foot kbd .ico{width:11px;height:11px}
 @media(pointer:fine){#cmd{max-height:min(600px,calc(100dvh - 12vh - 16px))}.cmd-list{max-height:min(480px,calc(100dvh - 12vh - 130px))}}
 @media(pointer:coarse){#cmd{margin-top:8vh;max-height:calc(100dvh - 8vh - 16px)}.cmd-list{max-height:calc(100dvh - 8vh - 16px - 60px)}}
+
+/* ---------- the phone menu: a small panel under the Menu button with the six pages; the header stays usable ---------- */
+.mm-fundo{position:fixed;inset:0;z-index:79;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);touch-action:none;-webkit-tap-highlight-color:transparent}
+.mm{position:fixed;z-index:81;top:80px;right:max(20px,env(safe-area-inset-right,0px));width:min(270px,calc(100vw - 40px));max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);box-shadow:0 24px 60px -18px rgba(0,0,0,.55);transform-origin:top right}
+.mm-fundo[hidden],.mm[hidden]{display:none}
+.mm a{display:flex;align-items:center;gap:14px;height:48px;padding:0 14px;border-radius:12px;color:var(--fg);text-decoration:none;font-size:.98rem;font-weight:500;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.mm a .ico{width:18px;height:18px;flex:none;color:var(--muted);transition:color .2s}
+.mm a:active{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.mm a[aria-current=page]{color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.mm a[aria-current=page] .ico{color:var(--acc2)}
+.mm a[aria-current=page]::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.mm a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.nb.menu .mm-ham path{transition:transform .35s var(--ease);transform-box:fill-box;transform-origin:center}
+.nb.menu[aria-expanded=true] .mm-ham .l1{transform:translateY(2.5px) rotate(45deg)}
+.nb.menu[aria-expanded=true] .mm-ham .l2{transform:translateY(-2.5px) rotate(-45deg)}
