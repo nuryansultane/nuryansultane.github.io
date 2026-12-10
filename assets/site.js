@@ -381,7 +381,7 @@ void main(){
   /* ---------- command palette (Ctrl/⌘ + K) ---------- */
   const cmd=document.getElementById('cmd'),cIn=document.getElementById('cmdIn'),cList=document.getElementById('cmdList'),cmdBtn=document.getElementById('cmdBtn');
   const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
-  if(fine)cmdBtn.textContent=mac?'⌘K':'Ctrl K';else{cmdBtn.classList.add('menu');cmdBtn.innerHTML='Menu<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12M2 10.5h12"/></svg>';}document.getElementById('cmdKey').textContent=mac?'⌘K':'Ctrl K';
+  if(fine)cmdBtn.textContent=mac?'⌘K':'Ctrl K';else{cmdBtn.classList.add('menu');cmdBtn.innerHTML='<span class="mm-rot">Menu</span><svg class="mm-ham" viewBox="0 0 16 16" aria-hidden="true"><path class="l1" d="M2 5.5h12"/><path class="l2" d="M2 10.5h12"/></svg>';}document.getElementById('cmdKey').textContent=mac?'⌘K':'Ctrl K';
   const goTo=sel=>{const t=document.querySelector(sel);if(!t)return;if(lenis)lenis.scrollTo(t);else t.scrollIntoView({behavior:reduce?'auto':'smooth'});};
   const clickEl=sel=>{const el=document.querySelector(sel);if(el)el.click();};
   const goPage=(pag,sel)=>{if(sel&&document.querySelector(sel)){goTo(sel);return;}location.href=pag+(sel||'');};
@@ -421,7 +421,7 @@ void main(){
   const openCmd=()=>{cIn.value='';cSel=0;renderCmd();if(cmd.showModal){if(!cmd.open)cmd.showModal();}else cmd.setAttribute('open','');if(fine)setTimeout(()=>cIn.focus(),30);};
   const closeCmd=()=>{if(cmd.close)cmd.close();else cmd.removeAttribute('open');};
   const runCmd=k=>{const c=cItems[k];if(!c)return;closeCmd();setTimeout(c.r,60);};
-  cmdBtn.addEventListener('click',openCmd);document.getElementById('cmdFoot').addEventListener('click',openCmd);
+  cmdBtn.addEventListener('click',()=>{if(!fine&&document.getElementById('mm'))alternarMenu();else openCmd();});document.getElementById('cmdFoot').addEventListener('click',openCmd);
   cIn.addEventListener('input',()=>{cSel=0;renderCmd();});
   cIn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();cSel=(cSel+1)%Math.max(1,cItems.length);renderCmd(1);}else if(e.key==='ArrowUp'){e.preventDefault();cSel=(cSel-1+cItems.length)%Math.max(1,cItems.length);renderCmd(1);}else if(e.key==='Enter'){e.preventDefault();runCmd(cSel);}});
   cList.addEventListener('click',e=>{const li=e.target.closest('li[data-k]');if(li)runCmd(+li.dataset.k);});
@@ -436,6 +436,46 @@ void main(){
 
   /* 'Falar comigo': on every page, down to the form at the end; hidden while the form shows */
   (()=>{const b=document.getElementById('fale'),c=document.getElementById('contacto');if(!b||!c)return;let perto=false;const upd=()=>b.classList.toggle('on',scrollY>innerHeight*.5&&!perto);new IntersectionObserver(([e])=>{perto=e.isIntersecting;upd();},{rootMargin:'0px 0px -15% 0px'}).observe(c);addEventListener('scroll',upd,{passive:true});upd();b.addEventListener('click',()=>{if(fine)setTimeout(()=>document.getElementById('fName')?.focus({preventScroll:true}),1300);});})();
+
+  /* the phone menu: a small panel under the Menu button with the six pages; the button turns into "Fechar" with a cross.
+     A tap outside, Esc or a link closes it; the header (language, theme) stays usable above the veil */
+  const mm=document.getElementById('mm'),mmFundo=document.getElementById('mmFundo');let mmAberto=false;
+  const mmRotulo=()=>{const r=cmdBtn.querySelector('.mm-rot');if(!r)return;if(mmAberto){r.dataset.t='close';r.textContent=L().close;}else{delete r.dataset.t;r.textContent='Menu';}};
+  const mmSitio=()=>{const n=document.querySelector('.nav');if(n)mm.style.top=Math.round(n.getBoundingClientRect().bottom+8)+'px';};
+  function abrirMenu(){
+    if(!mm||mmAberto)return;mmAberto=true;mmSitio();
+    mm.hidden=false;mmFundo.hidden=false;cmdBtn.setAttribute('aria-expanded','true');mmRotulo();
+    if(!reduce){
+      gsap.fromTo(mmFundo,{opacity:0},{opacity:1,duration:.3,ease:'power2.out'});
+      /* no clearProps here: clearing the transform at the end makes Chrome rebuild the panel and drop the focus inside it */
+      gsap.fromTo(mm,{opacity:0,y:-8,scale:.96},{opacity:1,y:0,scale:1,duration:.4,ease:'expo.out'});
+      gsap.fromTo(mm.querySelectorAll('a'),{opacity:0,y:-6},{opacity:1,y:0,duration:.45,ease:'expo.out',stagger:.03,delay:.05});
+    }
+    const a=mm.querySelector('[aria-current=page]')||mm.querySelector('a');if(a)a.focus({preventScroll:true});
+  }
+  function fecharMenu(logo){
+    if(!mm||!mmAberto)return;mmAberto=false;cmdBtn.setAttribute('aria-expanded','false');mmRotulo();
+    const tudo=[mm,mmFundo,...mm.querySelectorAll('a')];
+    const fim=()=>{mm.hidden=true;mmFundo.hidden=true;gsap.set(tudo,{clearProps:'opacity,transform'});};
+    gsap.killTweensOf(tudo);
+    if(logo||reduce)fim();else gsap.to([mm,mmFundo],{opacity:0,duration:.18,ease:'power2.out',onComplete:fim});
+    if(mm.contains(document.activeElement))cmdBtn.focus({preventScroll:true});
+  }
+  const alternarMenu=()=>{if(mmAberto)fecharMenu();else abrirMenu();};
+  if(mm){
+    /* on a touch screen the Menu button names itself, and the footer's keyboard hint (Ctrl K) goes: there is no keyboard */
+    if(!fine){cmdBtn.removeAttribute('data-ta');cmdBtn.removeAttribute('aria-label');cmdBtn.setAttribute('aria-controls','mm');cmdBtn.setAttribute('aria-expanded','false');const cf=document.getElementById('cmdFoot');if(cf)cf.remove();}
+    mmFundo.addEventListener('click',()=>fecharMenu());
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&mmAberto){e.preventDefault();fecharMenu();cmdBtn.focus({preventScroll:true});}});
+    /* with the keyboard, leaving the panel for the page closes it (the header keeps it open) */
+    mm.addEventListener('focusout',e=>{const p=e.relatedTarget;if(mmAberto&&p&&!mm.contains(p)&&!p.closest('.nav'))fecharMenu(true);});
+    addEventListener('resize',()=>{if(mmAberto)mmSitio();});
+    /* a link to this same page closes the menu at once (then the page scrolls there); another page simply opens */
+    mm.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href);}catch(x){return;}
+      const p=s=>s.replace(/index\.html$/,'');if(p(u.pathname)===p(location.pathname)){fecharMenu(true);if(!u.hash){e.preventDefault();goTo('#inicio');}}},true);
+    mm.querySelectorAll('[data-f]').forEach(a=>{if(a.dataset.f===aquiF)a.setAttribute('aria-current','page');});
+    addEventListener('pageshow',e=>{if(e.persisted)fecharMenu(true);});
+  }
 
   applyLang();
 
