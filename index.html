@@ -559,6 +559,44 @@ dialog video{width:100%;max-height:calc(100dvh - 110px);border-radius:10px;backg
 .screen .p-build b{color:#3ecf8e;font-weight:500}
 .screen .p-build i{display:inline-block;width:6px;height:1em;background:var(--acc2);vertical-align:-2px;animation:hcar .9s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){.screen img.p-hold{opacity:1}}
+/* phones and tablets: long lists become rows that scroll sideways (a swipe), snapping card by card */
+.lado-dots{display:none}
+@media(max-width:999px){
+  .proc-track,.steps,.tl{position:relative;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px}
+  .proc-track::-webkit-scrollbar,.steps::-webkit-scrollbar,.tl::-webkit-scrollbar{display:none}
+  .proc-track>*,.steps>*,.tl>li{flex:0 0 auto;scroll-snap-align:start}
+  .lado-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .lado-dots button{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:var(--line);cursor:pointer;transition:width .3s var(--ease),background .3s}
+  .lado-dots button.on{width:22px;background:var(--acc2)}
+  /* processo: the cards side by side, with the bar and the count of the wide screens */
+  .proc-track{align-items:stretch;scroll-padding-inline:max(20px,calc((100vw - var(--max))/2 + 20px));padding-bottom:4px}
+  .proc-track>.pc{width:min(86vw,440px)}
+  .proc-bar{display:flex;align-items:center;gap:16px;margin-top:16px}
+  .proc-bar .pb{position:relative;flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+  .proc-bar .pb i{position:absolute;inset:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;transform:scaleX(0)}
+  /* the steps of each project: cards with the text always showing; the screen above follows the card */
+  .steps{margin:6px -20px 0;padding:2px 20px 4px;scroll-padding-inline:20px}
+  .steps>.step{width:min(80vw,360px);align-content:start;padding:15px 14px 16px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+  .steps>.step:last-child{border-bottom:1px solid var(--line)}
+  .steps>.step.on{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+  .steps .step .more{grid-template-rows:1fr}
+  .steps .step .prog{left:14px;right:14px;width:auto}
+  /* percurso: a card for each moment, the dot on its top edge; the group names written upwards */
+  .tl{max-width:none;margin:0 -20px;padding:14px 20px 4px;scroll-padding-inline:20px}
+  .tl .line{display:none}
+  .tl>li{width:min(80vw,340px);padding:22px 16px 18px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+  .tl>li::before{left:16px;top:-9px}
+  .tl>li.grp{width:auto;display:flex;align-items:center;padding:0 4px;border:0;background:none}
+  .tl>li.grp::before{display:none}
+  .tl>li.grp span{writing-mode:vertical-rl;transform:rotate(180deg)}
+}
+/* services: a row on phones only (from 640 px the two- and four-column grids stay) */
+@media(max-width:639px){
+  .svc-grid{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px;margin-inline:-20px;padding:2px 20px 4px;scroll-padding-inline:20px;position:relative}
+  .svc-grid::-webkit-scrollbar{display:none}
+  .svc-grid>.sv{flex:0 0 82vw;scroll-snap-align:start}
+}
+@media(min-width:640px){.svc-dots{display:none!important}}
 </style>
 </head>
 <body style="margin:0">
@@ -897,8 +935,8 @@ dialog video{width:100%;max-height:calc(100dvh - 110px);border-radius:10px;backg
     const steps=[...tour.querySelectorAll('.step')],scr=tour.querySelector('.screen'),segs=[...tour.querySelectorAll('.segs b')],cap=tour.querySelector('.dev-foot span'),grid=tour.querySelector('.t-grid');
     let cur=0;
     const ui=i=>{steps.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-current',j===i?'step':'false');});segs.forEach((s,j)=>s.classList.toggle('on',j<=i));
-      cap.textContent=String(i+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0')+' · '+steps[i].querySelector('h4').textContent;};
-    ui(0);tour._ui=()=>ui(cur);
+      cap.textContent=String(i+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0')+' · '+steps[i].querySelector('h4').textContent;tour.dispatchEvent(new CustomEvent('passo',{detail:i}));};
+    ui(0);tour._ui=()=>ui(cur);tour._go=i=>go(i);
     const restart=i=>{const b=steps[i].querySelector('.prog i');b.style.animation='none';void b.offsetWidth;b.style.animation='';};
     const go=i=>{
       if(i===cur){restart(i);return;}
@@ -992,6 +1030,30 @@ dialog video{width:100%;max-height:calc(100dvh - 110px);border-radius:10px;backg
         Promise.race([ready,new Promise(r=>setTimeout(r,1800))]).then(()=>{if(img.complete&&img.naturalWidth)reveal(tour,scr,img);else img.classList.remove('p-hold');});
       },{threshold:.4});
       io.observe(scr);
+    });
+  })();
+
+  /* phones and tablets: the rows that scroll sideways (the CSS) get their dots, and each project's row of steps
+     follows the screen (the autoplay moves the row) and drives it (the card a swipe settles on becomes the step) */
+  (()=>{
+    const narrow=matchMedia('(max-width: 999px)');
+    const at=(items,i)=>items[i].offsetLeft-items[0].offsetLeft;
+    const near=(row,items)=>{const x=row.scrollLeft;if(x>=row.scrollWidth-row.clientWidth-4)return items.length-1;let k=0,best=1e9;items.forEach((it,i)=>{const d=Math.abs(at(items,i)-x);if(d<best){best=d;k=i;}});return k;};
+    const dots=(row,items,extra)=>{
+      if(!row||items.length<2)return;
+      const d=document.createElement('div');d.className='lado-dots'+(extra?' '+extra:'');d.setAttribute('aria-hidden','true');
+      items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',()=>row.scrollTo({left:at(items,i),behavior:reduce?'auto':'smooth'}));d.appendChild(b);});
+      row.after(d);
+      const upd=()=>{const k=near(row,items);[...d.children].forEach((b,i)=>b.classList.toggle('on',i===k));};
+      row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+    };
+    const svc=document.querySelector('.svc-grid');if(svc)dots(svc,[...svc.children],'svc-dots');
+    const tl=document.getElementById('tl');if(tl)dots(tl,[...tl.querySelectorAll(':scope > li')]);
+    document.querySelectorAll('.tour').forEach(tour=>{
+      const row=tour.querySelector('.steps'),items=[...row.querySelectorAll('.step')];if(!tour._go||items.length<2)return;
+      let fromRow=false,wait;
+      tour.addEventListener('passo',e=>{if(!narrow.matches||fromRow)return;row.scrollTo({left:at(items,e.detail),behavior:reduce?'auto':'smooth'});});
+      row.addEventListener('scroll',()=>{if(!narrow.matches)return;clearTimeout(wait);wait=setTimeout(()=>{const k=near(row,items);if(!items[k].classList.contains('on')){fromRow=true;tour._go(k);fromRow=false;}},140);},{passive:true});
     });
   })();
 
@@ -1309,7 +1371,7 @@ void main(){
         gsap.fromTo(p.querySelector('.pc-n'),{xPercent:35},{xPercent:-8,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});});
       ScrollTrigger.create({trigger:sec,start:'top 70%',onEnter:()=>on(panels[0])});
     });
-    mm.add('(max-width: 999px)',()=>{panels.forEach(p=>ScrollTrigger.create({trigger:p,start:'top 78%',onEnter:()=>on(p)}));});
+    mm.add('(max-width: 999px)',()=>{let seen=false;const upd=()=>{const max=track.scrollWidth-track.clientWidth,p=max>0?track.scrollLeft/max:0;fill.style.transform='scaleX('+p.toFixed(4)+')';cnt.textContent=pad(Math.min(panels.length,1+Math.round(p*(panels.length-1))))+' / '+pad(panels.length);};const io=new IntersectionObserver(es=>es.forEach(e=>{if(seen&&e.isIntersecting)on(e.target);}),{root:track,threshold:.6});panels.forEach(p=>io.observe(p));const stt=ScrollTrigger.create({trigger:track,start:'top 78%',onEnter:()=>{seen=true;const t=track.getBoundingClientRect();panels.forEach(p=>{if(p.getBoundingClientRect().left<t.right-80)on(p);});}});track.addEventListener('scroll',upd,{passive:true});upd();return()=>{io.disconnect();stt.kill();track.removeEventListener('scroll',upd);};});
   })();
 
   /* statement words light up */
