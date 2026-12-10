@@ -598,8 +598,9 @@ main.pg>section:not(.work):first-of-type{padding-top:clamp(96px,11vw,140px)}
 .pj-next b{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em}
 .pj-next i{font-style:normal;font-size:1.6rem;transition:translate .3s var(--ease)}
 .pj-next:hover i{translate:6px 0}
-.cta-band{padding-block:clamp(56px,8vw,110px);border-top:1px solid var(--line)}
-.cta-band .mono{margin:0;color:var(--muted);font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
-.cta-link{display:inline-block;margin-top:14px;font-family:var(--display);font-weight:800;font-stretch:118%;font-size:clamp(2rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.035em;color:var(--fg);text-decoration:none}
-.cta-link i{font-style:normal;color:var(--acc);transition:translate .35s var(--ease)}
-.cta-link:hover i{translate:.12em -.12em}
+/* "Falar comigo": on every page, from anywhere, down to the form at the end of the page */
+.fale{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;height:50px;display:inline-flex;align-items:center;gap:10px;padding:0 20px 0 16px;border-radius:999px;background:var(--acc);color:#fff;font:600 .86rem var(--font);text-decoration:none;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--acc) 80%,transparent);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .4s,transform .5s var(--ease),background-color .25s}
+.fale.on{opacity:1;transform:none;pointer-events:auto}
+.fale:hover{background:color-mix(in srgb,var(--acc) 84%,#fff)}
+.fale svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:520px){.fale{width:50px;padding:0;justify-content:center}.fale span{display:none}}
