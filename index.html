@@ -548,6 +548,17 @@ dialog video{width:100%;max-height:calc(100dvh - 110px);border-radius:10px;backg
 .vb button:hover{background:rgba(255,255,255,.1)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.step.on .prog i{transform:scaleX(1)}}
+/* project screens: written in code, then revealed by a scan line (the first time each one shows) */
+.screen img.p-hold{opacity:0}
+.screen.p-tracing img{-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--sy,0%) - 3%),transparent var(--sy,0%));mask-image:linear-gradient(180deg,#000 calc(var(--sy,0%) - 3%),transparent var(--sy,0%))}
+.screen .p-code{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--sy,0%) - 1%),#000 calc(var(--sy,0%) + 3%));mask-image:linear-gradient(180deg,transparent calc(var(--sy,0%) - 1%),#000 calc(var(--sy,0%) + 3%))}
+.screen .p-scan{position:absolute;left:0;right:0;top:var(--sy,0%);height:2px;margin-top:-1px;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(90deg,transparent,var(--acc2) 18%,#fff 50%,var(--acc2) 82%,transparent);box-shadow:0 0 18px 2px color-mix(in srgb,var(--acc2) 65%,transparent)}
+.screen.p-scanning .p-scan{opacity:1}
+.screen .p-build{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font:500 .68rem var(--mono);letter-spacing:.02em;color:#e6e8ef;background:rgba(10,11,15,.74);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.screen .p-build.on{opacity:1;transform:none}
+.screen .p-build b{color:#3ecf8e;font-weight:500}
+.screen .p-build i{display:inline-block;width:6px;height:1em;background:var(--acc2);vertical-align:-2px;animation:hcar .9s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.screen img.p-hold{opacity:1}}
 </style>
 </head>
 <body style="margin:0">
@@ -911,6 +922,78 @@ dialog video{width:100%;max-height:calc(100dvh - 110px);border-radius:10px;backg
     grid.addEventListener('focusout',()=>{focus=false;sync();});
     sync();
   });
+
+  /* project screens: the first time each one shows, the screenshot is written in code (each project's own) and then
+     rendered by a scan line, like the portrait at the top. Stops if a step is chosen meanwhile; never with reduced motion. */
+  (()=>{
+    if(reduce||!window.requestAnimationFrame||!window.IntersectionObserver)return;
+    const CODE={
+      'caso-nserp':['nserp',"const factura = await Facturacao.emitir({ cliente, linhas, iva: 0.16 }); Stock.saida(peca, 2); Mpesa.receber(factura.total); reserva.confirmar(); "],
+      'caso-seaview':['seaview',"const reserva = await Booking.request({ checkin: '2026-12-18', checkout: '2026-12-21', adults: 2 }); UnitNights.hold(apartment, 15); GuestEmail.sendCode(guest); "],
+      'caso-edu':['edufuturo',"const aula = curso.proximaAula(aluno); progresso.guardar(aula, 0.8); certificado.emitir(aluno, curso); turma.avisar('Nova aula'); "],
+      'caso-nsedu':['nsedu',"const inscricao = semestre.inscrever(estudante, disciplinas); precedencias.verificar(inscricao); pauta.publicar(turma); propinas.cobrar(estudante); "]
+    };
+    const GL='01<>/{}[]=;:+*#/* hero shader */%abcdef';
+    const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    const reveal=(tour,scr,img)=>{
+      const [name,SRC]=CODE[tour.id]||['app','app.render(); '];
+      const nodes=[];
+      const clean=()=>{nodes.forEach(n=>n.remove());scr.classList.remove('p-tracing','p-scanning');img.classList.remove('p-hold');};
+      const W=scr.clientWidth,H=scr.clientHeight;
+      if(!W||!H||!img.naturalWidth){clean();return;}
+      const dpr=Math.min(devicePixelRatio||1,2),cw=Math.max(5,W/118),ch=cw*1.6,cols=Math.floor(W/cw),rows=Math.floor(H/ch);
+      /* the image as the screen shows it (object-fit: cover from the top left) */
+      const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),sw=W/s,sh=H/s;
+      let px;try{const o=document.createElement('canvas');o.width=cols;o.height=rows;const ox=o.getContext('2d',{willReadFrequently:true});ox.drawImage(img,0,0,sw,sh,0,0,cols,rows);px=ox.getImageData(0,0,cols,rows).data;}catch(e){clean();return;}
+      const CW=Math.round(W*dpr),CH=Math.round(H*dpr);
+      const mk=()=>{const k=document.createElement('canvas');k.width=CW;k.height=CH;return k;};
+      const pc=mk(),pcx=pc.getContext('2d');if('filter' in pcx)pcx.filter='brightness(1.45) contrast(1.08) saturate(1.4)';pcx.drawImage(img,0,0,sw,sh,0,0,CW,CH);
+      const mc=mk(),m=mc.getContext('2d');m.scale(dpr,dpr);
+      const cv=mk(),scan=document.createElement('span'),chip=document.createElement('span');
+      cv.className='p-code';scan.className='p-scan';chip.className='p-build';
+      [cv,scan,chip].forEach(n=>{n.setAttribute('aria-hidden','true');scr.appendChild(n);nodes.push(n);});
+      const c=cv.getContext('2d');
+      const font='500 '+(ch*.84).toFixed(1)+'px "IBM Plex Mono",ui-monospace,Menlo,monospace';
+      [m,c].forEach(x=>{x.textBaseline='middle';x.textAlign='center';x.font=font;});m.fillStyle='#fff';
+      /* each cell a character of the project's code, written from the top left; the light areas a little fainter */
+      const cells=[];let n=0;
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=(y*cols+x)*4,lum=(px[i]*.2126+px[i+1]*.7152+px[i+2]*.0722)/255;
+        cells.push({x:(x+.5)*cw,y:(y+.5)*ch,ch:SRC[n++%SRC.length],a:.5+.5*(1-lum),t:(x/cols)*.55+(y/rows)*.85+Math.random()*.22,s:0,g:''});}
+      cells.forEach(q=>{q.e=q.t+.16+Math.random()*.2;});
+      scr.style.setProperty('--sy','0%');scr.classList.add('p-tracing');img.classList.remove('p-hold');
+      const active=new Set(),T_SCAN=1.55,D_SCAN=1.05,T_END=T_SCAN+D_SCAN+.3;
+      const LINE=name+'.render()',OK=root.lang==='en'?' \u2713 done':' \u2713 pronto';
+      let t=0,last=null,tick=0,typed=-1;
+      const frame=now=>{
+        if(!img.isConnected||scr.querySelectorAll('img').length>1){clean();return;}
+        const dt=last==null?0:Math.min(.05,(now-last)/1000);last=now;t+=dt;tick++;
+        if(t<T_SCAN+D_SCAN){
+          for(const q of cells){if(q.s===2||t<q.t)continue;
+            if(t>=q.e){if(q.ch!==' '){m.globalAlpha=q.a;m.fillText(q.ch,q.x,q.y);}q.s=2;active.delete(q);continue;}
+            if(q.s===0||tick%3===0){q.g=GL[(Math.random()*GL.length)|0];q.s=1;active.add(q);}}
+          c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,CW,CH);
+          c.drawImage(mc,0,0);c.globalCompositeOperation='source-in';c.drawImage(pc,0,0);c.globalCompositeOperation='source-over';
+          c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='rgba(169,182,255,.9)';for(const q of active)c.fillText(q.g,q.x,q.y);
+        }
+        if(t>=T_SCAN){const f=Math.min(1,(t-T_SCAN)/D_SCAN);scr.classList.toggle('p-scanning',f<1);scr.style.setProperty('--sy',(ease(f)*106).toFixed(2)+'%');}
+        const ty=Math.floor((t-T_SCAN+.1)/.05);
+        if(ty>=0&&ty!==typed&&ty<=LINE.length+OK.length){typed=ty;chip.classList.add('on');chip.innerHTML='<span>'+LINE.slice(0,ty)+'</span>'+(ty>LINE.length?'<b>'+OK.slice(0,ty-LINE.length)+'</b>':'')+'<i></i>';}
+        if(t<T_END){requestAnimationFrame(frame);return;}
+        scr.classList.remove('p-tracing','p-scanning');cv.remove();scan.remove();
+        setTimeout(()=>chip.classList.remove('on'),2200);setTimeout(()=>chip.remove(),2800);
+      };
+      requestAnimationFrame(frame);
+    };
+    document.querySelectorAll('.tour').forEach(tour=>{
+      const scr=tour.querySelector('.screen'),img=scr&&scr.querySelector('img');if(!img)return;
+      img.classList.add('p-hold');
+      const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();
+        const ready=Promise.all([img.decode?img.decode().catch(()=>{}):null,document.fonts&&document.fonts.load?document.fonts.load('500 12px "IBM Plex Mono"').catch(()=>{}):null]);
+        Promise.race([ready,new Promise(r=>setTimeout(r,1800))]).then(()=>{if(img.complete&&img.naturalWidth)reveal(tour,scr,img);else img.classList.remove('p-hold');});
+      },{threshold:.4});
+      io.observe(scr);
+    });
+  })();
 
   /* hero shader */
   const cv=document.getElementById('gl'),gl=cv?cv.getContext('webgl',{antialias:false}):null;
