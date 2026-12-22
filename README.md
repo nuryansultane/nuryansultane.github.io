@@ -17,6 +17,7 @@ Portfólio pessoal de **Nuryan Sultane**, programador full-stack em Moçambique.
 - Modo claro e escuro
 - Português e inglês (`?lang=en` abre o site directamente em inglês)
 - Esfera 3D de tecnologias e galáxia de partículas em Canvas, sem bibliotecas 3D
+- Filme dos cinco sistemas na página inicial: sem som, só toca enquanto se vê e pára com menos movimento ou poupança de dados
 - Animações ligadas à rolagem (GSAP + ScrollTrigger) e rolagem suave (Lenis)
 - Paleta de comandos (Ctrl/⌘ + K)
 - Serviços ligados ao formulário de contacto
@@ -34,8 +35,9 @@ Site estático: não precisa de build nem de servidor. Basta abrir o `index.html
 
 - **Currículo**: os textos estão em `fontes/cv/gerar.mjs`; `node fontes/cv/gerar.mjs` faz os dois PDF.
 - **Imagens de partilha** (WhatsApp, LinkedIn): `node fontes/partilha/gerar.js`.
+- **Capas dos projetos e filme**: `fontes/cenas/LEIA-ME.md`. Os ecrãs são capturas reais; os cenários foram gerados com IA.
 
-Os dois precisam do [Playwright](https://playwright.dev/).
+Os dois primeiros precisam do [Playwright](https://playwright.dev/).
 
 ## Contacto
 
