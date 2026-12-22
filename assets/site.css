@@ -267,7 +267,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 .vbs{flex:none;display:flex;gap:6px}
 @media(max-width:699px){.dev-foot{flex-wrap:wrap;row-gap:8px}.dev-foot>span:first-child{flex:1 1 100%}.vbs{flex:1 1 100%}.vbs .vbtn{flex:1 1 0;justify-content:center;min-width:0}}
 @media(pointer:coarse){.vbtn{height:40px;padding:0 14px}.nb{height:40px;min-width:40px}.nb.menu{height:40px}.brand{display:inline-flex;align-items:center;min-height:44px}footer .wrap a,footer .wrap button{display:inline-flex;align-items:center;min-height:44px}}
-#caso-nserp .screen,#caso-nsedu .screen,#caso-seaview .screen{aspect-ratio:1400/700}
+#caso-nserp .screen,#caso-nsedu .screen,#caso-seaview .screen,#caso-luxacess .screen{aspect-ratio:1400/700}
 .t-role a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1.5px;transition:color .25s}
 .t-role a:hover{color:var(--acc2)}
 .vbtn{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:var(--accb);color:#fff;font-size:.78rem;font-weight:500;transition:background .3s}
@@ -584,7 +584,10 @@ main.pg>section:not(.work):first-of-type{padding-top:clamp(96px,11vw,140px)}
 .pg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:clamp(18px,3vw,36px);margin-bottom:clamp(18px,3vw,34px);font:500 .78rem var(--mono);color:var(--muted)}
 .pg-top a{color:var(--fg);text-decoration:none;transition:color .25s}
 .pg-top a:hover{color:var(--acc2)}
-.t-title h1{font-size:clamp(1.7rem,8.6vw,6.2rem);white-space:nowrap;margin:0;text-transform:none}
+.t-title h1{font-size:clamp(1.7rem,8.6vw,6.2rem);margin:0;text-transform:none}
+.t-title h1 .wd{display:inline-block;white-space:nowrap}
+/* a two-word name: one line on the computer, one word per line on the phone */
+@media (min-width:700px){#caso-luxacess .t-title h1{font-size:clamp(2.6rem,6.2vw,5.4rem)}}
 .pj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:4px}
 .work:has(.pj-grid){padding-bottom:clamp(64px,8vw,110px)}
 .pj{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 14px 18px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--bg2) 60%,transparent);color:var(--fg);text-decoration:none;overflow:hidden;transition:border-color .3s,translate .45s var(--ease),box-shadow .45s var(--ease)}
@@ -597,6 +600,14 @@ main.pg>section:not(.work):first-of-type{padding-top:clamp(96px,11vw,140px)}
 .pj-name{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:clamp(1.8rem,3.2vw,2.6rem);letter-spacing:-.03em;line-height:1}
 .pj-txt{color:var(--muted);font-size:.95rem;line-height:1.55}
 .pj-go{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;font:500 .8rem var(--mono);color:var(--fg)}
+/* an odd number of projects: the last one takes the whole row, the picture beside the text */
+@media(min-width:1000px){
+  .pj:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:36px;padding:14px}
+  .pj:last-child:nth-child(odd) .pj-img{grid-row:1/-1}
+  .pj:last-child:nth-child(odd) .pj-top{align-self:end;justify-content:flex-start;gap:18px;margin:0}
+  .pj:last-child:nth-child(odd)>:not(.pj-img){grid-column:2;margin-right:22px}
+  .pj:last-child:nth-child(odd) .pj-go{margin-top:0;align-self:start}
+}
 @media(max-width:999px){
   .pj-grid{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px;margin-inline:-20px;padding:2px 20px 4px;scroll-padding-inline:20px}
   .pj-grid::-webkit-scrollbar{display:none}

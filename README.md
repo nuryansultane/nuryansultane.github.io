@@ -10,6 +10,7 @@ Portfólio pessoal de **Nuryan Sultane**, programador full-stack em Moçambique.
 - **Seaview**: site de reservas directas e painel de gestão para apartamentos com serviços de hotel, publicado para um cliente em [seaviewapart.com](https://seaviewapart.com).
 - **EduFuturo Digital**: plataforma de ensino online com cursos em vídeo, exercícios, certificados, assistente de IA e analítica para instrutores.
 - **nsEDU**: gestão académica para faculdades e escolas, com matrículas, notas e pautas, propinas e portal do estudante (em desenvolvimento).
+- **Luxacess Bedrooms**: loja online de quartos e mobiliário, em português e inglês, com o painel de gestão do nsERP; feita para um cliente e ainda por abrir ao público.
 
 ## Funcionalidades do site
 
