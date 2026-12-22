@@ -16,7 +16,7 @@ Portfólio pessoal de **Nuryan Sultane**, programador full-stack em Moçambique.
 
 - Modo claro e escuro
 - Português e inglês (`?lang=en` abre o site directamente em inglês)
-- Esfera 3D de tecnologias e galáxia de partículas em Canvas, sem bibliotecas 3D
+- Esfera 3D de tecnologias em Canvas, sem bibliotecas 3D
 - Filme dos cinco sistemas na página inicial: sem som, só toca enquanto se vê e pára com menos movimento ou poupança de dados
 - Animações ligadas à rolagem (GSAP + ScrollTrigger) e rolagem suave (Lenis)
 - Paleta de comandos (Ctrl/⌘ + K)
