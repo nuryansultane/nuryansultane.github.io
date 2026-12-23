@@ -18,6 +18,7 @@ Portfólio pessoal de **Nuryan Sultane**, programador full-stack em Moçambique.
 - Português e inglês (`?lang=en` abre o site directamente em inglês)
 - Esfera 3D de tecnologias em Canvas, sem bibliotecas 3D
 - Filme dos cinco sistemas na página inicial: sem som, só toca enquanto se vê e pára com menos movimento ou poupança de dados
+- Cada projeto no computador e no telemóvel: duas fotografias por projeto na página inicial, e um bloco «No telemóvel» e um vídeo curto em cada página de projeto
 - Animações ligadas à rolagem (GSAP + ScrollTrigger) e rolagem suave (Lenis)
 - Paleta de comandos (Ctrl/⌘ + K)
 - Serviços ligados ao formulário de contacto
