@@ -235,7 +235,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 .dev-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbs{flex:none;display:flex;gap:6px}
 @media(max-width:699px){.dev-foot{flex-wrap:wrap;row-gap:8px}.dev-foot>span:first-child{flex:1 1 100%}.vbs{flex:1 1 100%}.vbs .vbtn{flex:1 1 0;justify-content:center;min-width:0}}
-@media(pointer:coarse){.vbtn{height:40px;padding:0 14px}.nb{height:40px;min-width:40px}.nb.menu{height:40px}.brand{display:inline-flex;align-items:center;min-height:44px}footer .wrap a,footer .wrap button{display:inline-flex;align-items:center;min-height:44px}}
+@media(pointer:coarse){.vbtn{height:40px;padding:0 14px}.nb{height:40px;min-width:40px}.nb.menu{height:40px}.brand{display:inline-flex;align-items:center;min-height:44px}footer .ft-b a,footer .ft-b button{display:inline-flex;align-items:center;min-height:44px}footer nav a,.ft-l a{min-height:44px}}
 #caso-nserp .screen,#caso-nsedu .screen,#caso-seaview .screen,#caso-luxacess .screen{aspect-ratio:1400/700}
 .t-role a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1.5px;transition:color .25s}
 .t-role a:hover{color:var(--acc2)}
@@ -415,7 +415,20 @@ h1,h2,h3,p,ul,ol{margin:0}
 .c-row svg.fl{fill:currentColor}
 .c-row .v{flex:1;min-width:0;font-size:1.08rem;overflow-wrap:anywhere}
 .c-row .a{flex:none;font-size:.9rem;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:28px 40px;font-size:.84rem;color:var(--muted)}
+/* the footer is the map of the site: the pages, the five projects and the links, and a last line with the way back up */
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;padding-block:44px calc(32px + env(safe-area-inset-bottom,0px));font-size:.95rem;color:var(--muted)}
+.ft-a,.ft-b{grid-column:1/-1}
+.ft-n{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:1.3rem;letter-spacing:-.02em;color:var(--fg);margin-bottom:4px}
+.ft-h{font-weight:600;color:var(--fg);margin-bottom:8px}
+footer nav a,.ft-l a{display:flex;align-items:center;width:fit-content;min-height:40px;transition:color .25s}
+footer nav a:hover,.ft-l a:hover,footer .totop:hover{color:var(--fg)}
+footer nav a[aria-current=page]{color:var(--fg)}
+@media(max-width:759px){.ft-l{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.ft-l .ft-h{grid-column:1/-1}}
+.ft-b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem}
+.ft-b .totop{min-height:36px}
+@media(min-width:760px){footer .wrap{grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));padding-top:60px}.ft-a{grid-column:auto}}
+@media(min-width:760px) and (pointer:fine){footer nav a,.ft-l a{min-height:32px}}
 .totop{display:inline-flex;align-items:center;gap:8px}
 
 /* nav tools */
@@ -555,9 +568,44 @@ dialog video{width:100%;max-height:calc(100dvh - 110px);border-radius:10px;backg
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 main.pg>.work{padding-top:clamp(76px,9vw,104px)}
 main.pg>section:not(.work):first-of-type{padding-top:clamp(96px,11vw,140px)}
-.pg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:clamp(18px,3vw,36px);margin-bottom:clamp(18px,3vw,34px);font-size:.94rem;color:var(--muted)}
-.pg-top a{color:var(--fg);text-decoration:none;transition:color .25s}
-.pg-top a:hover{color:var(--acc2)}
+/* the bar of the five projects: on a project page it goes from one to the other; on the home page it says where you are,
+   stays under the header while the projects go by, and jumps to each one. On phones the names slide sideways */
+.pjs{position:relative;display:flex;align-items:center;gap:28px;border-bottom:1px solid var(--line);font-size:.98rem}
+.pjs-l{position:relative;display:flex;gap:28px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-bottom:-1px}
+.pjs-l::-webkit-scrollbar{display:none}
+.pjs a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;color:var(--muted);white-space:nowrap;transition:color .25s}
+.pjs a:hover,.pjs a[aria-current]{color:var(--fg)}
+.pjs-l a{border-bottom:2px solid transparent;transition:color .25s,border-color .35s}
+.pjs-l a[aria-current]{border-color:var(--acc)}
+.pjs a:focus-visible{outline-offset:-3px}
+.pjs-t{color:var(--fg)}
+.pjs-t .ico{width:15px;height:15px}
+.pjs-t:hover .ico{translate:-3px 0}
+main.pg .pjs{margin-bottom:clamp(26px,3.4vw,48px)}
+main.pg .pjs-l{margin-left:auto}
+.pjs-i{margin-bottom:clamp(22px,2.6vw,36px)}
+@media(min-width:1000px){
+  .pjs-i{position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:20}
+  /* from edge to edge with a clipped shadow, which does not make the page wider */
+  .pjs-i::before,.pjs-i::after{content:"";position:absolute;left:0;right:0;z-index:-1;opacity:0;clip-path:inset(0 -100vmax);transition:opacity .3s;pointer-events:none}
+  .pjs-i::before{top:0;bottom:-1px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg)}
+  .pjs-i::after{bottom:-1px;height:1px;background:var(--line);box-shadow:0 0 0 100vmax var(--line)}
+  .pjs-i.presa::before,.pjs-i.presa::after{opacity:1}
+  .pj-img{scroll-margin-top:calc(60px + 48px + 28px)}
+}
+@media(max-width:999px){
+  .pjs{margin-inline:-20px;gap:0}
+  .pjs-l{padding-inline:20px;scroll-padding-inline:20px;gap:24px}
+  main.pg .pjs-l{margin-left:0;padding-left:8px}
+  .pjs-t{padding:0 10px 0 20px}
+  .pjs-t span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .pjs-t .ico{width:19px;height:19px}
+  .pj-img{scroll-margin-top:calc(60px + 48px + 24px)}
+}
+@media(min-width:760px) and (max-width:999px){.pjs{margin-inline:-40px}.pjs-l{padding-inline:40px;scroll-padding-inline:40px}.pjs-t{padding-left:40px}main.pg .pjs-l{padding-left:16px}}
+/* a direct link leaves the title clear of the header */
+main>section[id]{scroll-margin-top:40px}
+main>section.contact[id]{scroll-margin-top:0}
 .t-title h1{font-size:clamp(1.7rem,8.6vw,6.2rem);margin:0;text-transform:none}
 .t-title h1 .wd{display:inline-block;white-space:nowrap}
 /* a two-word name: one line on the computer, one word per line on the phone */
@@ -626,10 +674,52 @@ main.pg>section:not(.work):first-of-type{padding-top:clamp(96px,11vw,140px)}
   .mv-row>.mv-cena{flex-basis:min(82vw,322px)}
 }
 @media(max-width:380px){.mv-row>figure{flex-basis:192px}}
-.pj-next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(64px,8vw,110px);padding:22px 24px;border:1px solid var(--line);border-radius:var(--rm);color:var(--fg);text-decoration:none;transition:border-color .3s}
-.pj-next:hover{border-color:color-mix(in srgb,var(--fg) 45%,var(--line))}
-.pj-next small{display:block;font-size:.92rem;color:var(--muted);margin-bottom:6px}
-.pj-next b{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em}
+/* the end of a project page: the previous and the next one, each with its picture */
+.pj-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-bottom:clamp(64px,8vw,110px);padding-top:clamp(28px,3.4vw,44px);border-top:1px solid var(--line)}
+.pj-nav a{color:var(--fg)}
+.pj-nav-i{display:block;overflow:hidden;border-radius:var(--rm);background:#0b0c0f}
+.pj-nav-i img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:scale .9s var(--ease)}
+.pj-nav a:hover img{scale:1.035}
+.pj-nav-t{display:block;margin-top:14px}
+.pj-next .pj-nav-t{text-align:right}
+.pj-nav small{display:block;font-size:.95rem;color:var(--muted);margin-bottom:2px}
+.pj-nav b{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:clamp(1.15rem,2.6vw,2.1rem);letter-spacing:-.03em;line-height:1.1}
+@media(max-width:759px){.pj-nav-i img{aspect-ratio:4/3}}
+/* the end of a page: where to go next, one line each */
+.segue{padding-bottom:clamp(64px,7.5vw,112px)}
+.path+.segue,.stack+.segue,.proc+.segue{padding-top:clamp(56px,6vw,88px)}
+.segue a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:clamp(18px,2.2vw,30px) 0;border-top:1px solid var(--line);color:var(--fg)}
+.segue a:last-child{border-bottom:1px solid var(--line)}
+.segue b{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:clamp(1.6rem,3.2vw,2.7rem);letter-spacing:-.03em;line-height:1.05;transition:translate .45s var(--ease)}
+.segue span{grid-row:2;color:var(--muted)}
+.segue .ico{grid-area:1/2/3/3;width:26px;height:26px;stroke-width:1.6}
+.segue a:hover .ico{translate:6px 0}
+@media(pointer:fine){.segue a:hover b{translate:10px 0}}
+@media(min-width:760px){.segue a{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto}.segue span{grid-row:1;grid-column:2}.segue .ico{grid-area:1/3}}
+/* "Projetos" in the header opens the five projects */
+.pm-w{display:inline-flex;align-items:center}
+.pm-b{display:grid;place-items:center;width:28px;height:38px;margin-right:-10px;color:var(--muted);transition:color .25s}
+.pm-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s var(--ease)}
+.pm-b:hover,.pm-b[aria-expanded=true]{color:var(--fg)}
+.pm-b[aria-expanded=true] svg{rotate:180deg}
+.nav.aberta{background:var(--bg);border-bottom-color:var(--line)}
+.pm{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-block:1px solid var(--line);box-shadow:0 40px 60px -40px rgba(0,0,0,.4);animation:pm-abre .35s var(--ease)}
+.pm[hidden]{display:none}
+@keyframes pm-abre{from{opacity:0;translate:0 -8px}}
+.nav .pm .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:20px;height:auto;padding-block:26px 30px}
+.pm-i{display:block;overflow:hidden;border-radius:var(--r);background:#0b0c0f}
+.pm-i img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:scale .7s var(--ease)}
+.pm a:hover .pm-i img{scale:1.04}
+.pm b{display:block;margin-top:12px;font-weight:600;font-size:1.02rem;line-height:1.3}
+.pm small{display:block;font-size:.92rem;line-height:1.4;color:var(--muted)}
+.pm a[aria-current=page] b{color:var(--acc2)}
+@media(max-width:720px){.pm-w{display:none}}
+/* from one page to the next, the page fades and the header stays where it is */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:cabecalho}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+}
 /* "Falar comigo", beside the back-to-top button, only where the header has no room for "Contacto" (phones); both show on the way up and never on the way down (site.js) */
 .fale{position:fixed;right:calc(max(18px,env(safe-area-inset-right,0px)) + 60px);bottom:calc(19px + env(safe-area-inset-bottom,0px));z-index:70;height:48px;display:inline-flex;align-items:center;gap:10px;padding:0 18px 0 22px;border-radius:var(--r);background:var(--accb);color:#fff;font:600 .86rem var(--font);letter-spacing:.01em;text-decoration:none;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--acc) 80%,transparent);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .4s,visibility .4s,transform .5s var(--ease),background-color .25s}
 .fale.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
@@ -659,12 +749,7 @@ a.c-row:hover .a .ico{translate:2px -2px}
 .c-row.ok .i-ok{display:block;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;animation:ico-traco .5s var(--ease) .05s forwards}
 .c-row.ok .a{color:var(--fg)}
 @keyframes ico-traco{to{stroke-dashoffset:0}}
-.pg-top a{display:inline-flex;align-items:center;gap:8px}
-.pg-top a .ico{width:15px;height:15px}
-.pg-top a:hover .ico{translate:-3px 0}
 .pj:hover .pj-name .ico{translate:5px 0}
-.pj-next .ico{width:30px;height:30px;stroke-width:1.6}
-.pj-next:hover .ico{translate:6px 0}
 .ln .ico{margin-right:.5em}
 .v-ok .ico{stroke-width:2.2}
 /* the menu (Ctrl K; on the phone, the "Menu" button): groups, the page you are on, the keys */
@@ -693,9 +778,9 @@ a.c-row:hover .a .ico{translate:2px -2px}
 .mm a{display:flex;align-items:center;gap:14px;height:48px;padding:0 14px;border-radius:12px;color:var(--fg);text-decoration:none;font-size:.98rem;font-weight:500;-webkit-tap-highlight-color:transparent;transition:background .2s}
 .mm a .ico{width:18px;height:18px;flex:none;color:var(--muted);transition:color .2s}
 .mm a:active{background:color-mix(in srgb,var(--acc) 16%,transparent)}
-.mm a[aria-current=page]{color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent)}
-.mm a[aria-current=page] .ico{color:var(--acc2)}
-.mm a[aria-current=page]::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.mm a[aria-current]{color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.mm a[aria-current] .ico{color:var(--acc2)}
+.mm a[aria-current]::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .mm a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .nb.menu .mm-ham path{transition:transform .35s var(--ease);transform-box:fill-box;transform-origin:center}
 .nb.menu[aria-expanded=true] .mm-ham .l1{transform:translateY(2.5px) rotate(45deg)}
