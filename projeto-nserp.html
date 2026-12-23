@@ -44,7 +44,7 @@
   <div class="wrap">
     <a class="brand" href="index.html">NS©</a>
     <div style="display:flex;align-items:center"><nav aria-label="Principal">
-      <a class="roll" href="index.html#projetos" data-pag="projetos"><span data-t="n1">Projetos</span><span data-t="n1">Projetos</span></a>
+      <span class="pm-w"><a class="roll" href="index.html#projetos" data-pag="projetos"><span data-t="n1">Projetos</span><span data-t="n1">Projetos</span></a><button class="pm-b" id="pmBtn" type="button" aria-expanded="false" aria-label="Ver os cinco projetos" data-ta="pmA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2 12 6.2"/></svg></button></span>
       <a class="roll hide-s" href="servicos.html" data-pag="servicos"><span data-t="n5">Serviços</span><span data-t="n5">Serviços</span></a>
       <a class="roll hide-s" href="percurso.html#stack" data-pag="percurso" data-sec="stack"><span>Stack</span><span>Stack</span></a>
       <a class="roll hide-s" href="percurso.html" data-pag="percurso" data-sec="percurso"><span data-t="n3">Percurso</span><span data-t="n3">Percurso</span></a>
@@ -62,7 +62,7 @@
 <main id="inicio" class="pg">
 <section class="work" id="projeto">
   <div class="wrap">
-    <div class="pg-top pg-in"><a href="index.html#projetos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-w"/></svg><span data-t="pjAll">Todos os projetos</span></a><span>01 / 05</span></div>
+    <nav class="pjs pg-in" aria-label="Escolher projeto" data-ta="pjsA"><a class="pjs-t" href="index.html#p-nserp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-w"/></svg><span data-t="pjAll">Todos os projetos</span></a><div class="pjs-l"><a href="projeto-nserp.html" aria-current="page">nsERP</a><a href="projeto-seaview.html">Seaview</a><a href="projeto-edufuturo.html">EduFuturo</a><a href="projeto-nsedu.html">nsEDU</a><a href="projeto-luxacess.html">Luxacess Bedrooms</a></div></nav>
     <article class="tour" id="caso-nserp">
       <div class="t-head"><div class="t-title"><span class="num">01</span><h1 class="disp">nsERP</h1></div><div class="t-cols"><div class="t-intro"><p data-t="t01d">Sistema de gestão (ERP) para pequenas e médias empresas moçambicanas. Junta num só lugar o que antes estava em folhas de cálculo e cadernos: vendas, reservas, facturação, compras e stock.</p><p class="t-role" data-th="t01r"><b>Projeto de monografia</b>, testado na <b>LemServices</b> (empresa-piloto). Fiz tudo: análise, base de dados, API, interface e testes.</p><div class="t-meta"><span data-t="t01m0">Laravel 12</span><span data-t="t01m1">React 19 + TypeScript</span><span data-t="t01m2">Inertia · shadcn/ui</span><span data-t="t01m3">MariaDB</span><span data-t="t01m4">M‑Pesa</span></div></div><div class="t-facts"><div class="t-stats"><div><b>55</b><span data-t="t01n0">tabelas na base de dados</span></div><div><b>102</b><span data-t="t01n1">ecrãs</span></div><div><b>370+</b><span data-t="t01n2">testes automáticos</span></div></div><ul class="t-hl"><li data-th="t01h0"><b>Uma empresa por instalação:</b> nome, logótipo, cores e textos mudam-se na administração, sem tocar no código.</li><li data-th="t01h1"><b>Facturação completa:</b> notas de crédito, pagamentos por M‑Pesa ligados à factura e auditoria de cada ação.</li><li data-th="t01h2"><b>Qualidade e segurança:</b> testes automáticos, PHPStan, ESLint e verificação contínua no GitHub Actions, com cabeçalhos de segurança e limites contra ataques à senha.</li></ul></div></div></div>
       <div class="t-grid">
@@ -79,7 +79,7 @@
         <figure><img src="media/telemovel/nserp-3.webp" width="585" height="1200" loading="lazy" decoding="async" alt=""><figcaption data-t="mv1c3">Catálogo para os clientes</figcaption></figure>
       </div>
     </section>
-    <a class="pj-next" href="projeto-seaview.html"><span><small data-t="pjNext">Próximo projeto</small><b>Seaview</b></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></a>
+    <nav class="pj-nav" aria-label="Outros projetos" data-ta="pjOut"><a class="pj-ant" href="projeto-luxacess.html"><span class="pj-nav-i"><img src="media/cenas/luxacess-m.webp" width="800" height="500" loading="lazy" decoding="async" alt=""></span><span class="pj-nav-t"><small data-t="pjPrev">Projeto anterior</small><b>Luxacess Bedrooms</b></span></a><a class="pj-next" href="projeto-seaview.html"><span class="pj-nav-i"><img src="media/cenas/seaview-m.webp" width="800" height="500" loading="lazy" decoding="async" alt=""></span><span class="pj-nav-t"><small data-t="pjNext">Próximo projeto</small><b>Seaview</b></span></a></nav>
   </div>
 </section>
 <section class="contact" id="contacto">
@@ -114,7 +114,13 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Nuryan Sultane</span><a data-t-cv href="Nuryan-Sultane-CV.pdf" target="_blank" rel="noopener" download><span data-t="b2">Currículo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://www.linkedin.com/in/nuryan-sultane-01371044a" target="_blank" rel="noopener">LinkedIn<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://github.com/nuryansultane" target="_blank" rel="noopener">GitHub<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><button class="totop" type="button" id="cmdFoot"><span data-t="cmdHint">Atalhos</span> · <span id="cmdKey">Ctrl K</span></button><a class="totop" href="#inicio"><span data-t="top">Voltar ao topo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-n"/></svg></a></div></footer>
+<footer><div class="wrap">
+  <div class="ft-a"><p class="ft-n">Nuryan Sultane</p><p data-t="ftR">Programador full-stack em Moçambique.</p></div>
+  <nav aria-label="Páginas" data-ta="gPag"><p class="ft-h" data-t="gPag">Páginas</p><a href="index.html" data-t="cHome">Início</a><a href="servicos.html" data-t="n5">Serviços</a><a href="percurso.html" data-t="n3">Percurso</a><a href="percurso.html#stack">Stack</a><a href="contacto.html" data-t="n4">Contacto</a></nav>
+  <nav aria-label="Projetos" data-ta="gProj"><p class="ft-h" data-t="gProj">Projetos</p><a href="projeto-nserp.html">nsERP</a><a href="projeto-seaview.html">Seaview</a><a href="projeto-edufuturo.html">EduFuturo</a><a href="projeto-nsedu.html">nsEDU</a><a href="projeto-luxacess.html">Luxacess Bedrooms</a></nav>
+  <div class="ft-l"><p class="ft-h" data-t="ftL">Ligações</p><a data-t-cv href="Nuryan-Sultane-CV.pdf" target="_blank" rel="noopener" download><span data-t="b2">Currículo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://www.linkedin.com/in/nuryan-sultane-01371044a" target="_blank" rel="noopener">LinkedIn<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://github.com/nuryansultane" target="_blank" rel="noopener">GitHub<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://wa.me/258875043136" target="_blank" rel="noopener">WhatsApp<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a></div>
+  <div class="ft-b"><span>© 2026 Nuryan Sultane</span><button class="totop" type="button" id="cmdFoot"><span data-t="cmdHint">Atalhos</span> · <span id="cmdKey">Ctrl K</span></button><a class="totop" href="#inicio"><span data-t="top">Voltar ao topo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-n"/></svg></a></div>
+</div></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <aside aria-label="Atalhos" data-ta="cmdHint">

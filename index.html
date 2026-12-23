@@ -52,7 +52,7 @@
   <div class="wrap">
     <a class="brand" href="#inicio">NS©</a>
     <div style="display:flex;align-items:center"><nav aria-label="Principal">
-      <a class="roll" href="index.html#projetos" data-pag="projetos"><span data-t="n1">Projetos</span><span data-t="n1">Projetos</span></a>
+      <span class="pm-w"><a class="roll" href="index.html#projetos" data-pag="projetos"><span data-t="n1">Projetos</span><span data-t="n1">Projetos</span></a><button class="pm-b" id="pmBtn" type="button" aria-expanded="false" aria-label="Ver os cinco projetos" data-ta="pmA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2 12 6.2"/></svg></button></span>
       <a class="roll hide-s" href="servicos.html" data-pag="servicos"><span data-t="n5">Serviços</span><span data-t="n5">Serviços</span></a>
       <a class="roll hide-s" href="percurso.html#stack" data-pag="percurso" data-sec="stack"><span>Stack</span><span>Stack</span></a>
       <a class="roll hide-s" href="percurso.html" data-pag="percurso" data-sec="percurso"><span data-t="n3">Percurso</span><span data-t="n3">Percurso</span></a>
@@ -118,37 +118,38 @@
       <button type="button" data-ta="fmPl" aria-label="Ver o filme"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
       <figcaption data-t="fmC">Os ecrãs são os sistemas verdadeiros. Os cenários são ilustrações feitas com IA.</figcaption>
     </figure>
+    <nav class="pjs pjs-i" id="pjs" aria-label="Escolher projeto" data-ta="pjsA"><div class="pjs-l"><a href="#p-nserp">nsERP</a><a href="#p-seaview">Seaview</a><a href="#p-edufuturo">EduFuturo</a><a href="#p-nsedu">nsEDU</a><a href="#p-luxacess">Luxacess Bedrooms</a></div></nav>
     <div class="pj-grid">
       <a class="pj" href="projeto-nserp.html">
-        <span class="pj-img"><img src="media/cenas/nserp.webp" srcset="media/cenas/nserp-m.webp 800w, media/cenas/nserp.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="nsERP"></span>
+        <span class="pj-img" id="p-nserp"><img src="media/cenas/nserp.webp" srcset="media/cenas/nserp-m.webp 800w, media/cenas/nserp.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="nsERP"></span>
         <span class="pj-img pj-tel"><img src="media/telemovel/nserp-m.webp" srcset="media/telemovel/nserp-m.webp 600w, media/telemovel/nserp.webp 1200w" sizes="(max-width: 999px) 44vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="nsERP no telemóvel" data-ta="mv1a"></span>
         <span class="pj-name"><b>nsERP</b><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></span>
         <span class="pj-tp" data-t="pj1t">Gestão empresarial</span>
         <span class="pj-txt" data-t="pj1d">Vendas, reservas, facturação, stock e loja online para PME moçambicanas.</span>
       </a>
       <a class="pj" href="projeto-seaview.html">
-        <span class="pj-img"><img src="media/cenas/seaview.webp" srcset="media/cenas/seaview-m.webp 800w, media/cenas/seaview.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Seaview"></span>
+        <span class="pj-img" id="p-seaview"><img src="media/cenas/seaview.webp" srcset="media/cenas/seaview-m.webp 800w, media/cenas/seaview.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Seaview"></span>
         <span class="pj-img pj-tel"><img src="media/telemovel/seaview-m.webp" srcset="media/telemovel/seaview-m.webp 600w, media/telemovel/seaview.webp 1200w" sizes="(max-width: 999px) 44vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Seaview no telemóvel" data-ta="mv2a"></span>
         <span class="pj-name"><b>Seaview</b><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></span>
         <span class="pj-tp" data-t="pj2t">Reservas directas · publicado</span>
         <span class="pj-txt" data-t="pj2d">Site de reservas em português e inglês e o painel da recepção, publicado para um cliente.</span>
       </a>
       <a class="pj" href="projeto-edufuturo.html">
-        <span class="pj-img"><img src="media/cenas/edufuturo.webp" srcset="media/cenas/edufuturo-m.webp 800w, media/cenas/edufuturo.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="EduFuturo"></span>
+        <span class="pj-img" id="p-edufuturo"><img src="media/cenas/edufuturo.webp" srcset="media/cenas/edufuturo-m.webp 800w, media/cenas/edufuturo.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="EduFuturo"></span>
         <span class="pj-img pj-tel"><img src="media/telemovel/edufuturo-m.webp" srcset="media/telemovel/edufuturo-m.webp 600w, media/telemovel/edufuturo.webp 1200w" sizes="(max-width: 999px) 44vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="EduFuturo no telemóvel" data-ta="mv3a"></span>
         <span class="pj-name"><b>EduFuturo</b><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></span>
         <span class="pj-tp" data-t="pj3t">Ensino online</span>
         <span class="pj-txt" data-t="pj3d">Plataforma de cursos para Moçambique, em quatro línguas e pensada para pouca internet.</span>
       </a>
       <a class="pj" href="projeto-nsedu.html">
-        <span class="pj-img"><img src="media/cenas/nsedu.webp" srcset="media/cenas/nsedu-m.webp 800w, media/cenas/nsedu.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="nsEDU"></span>
+        <span class="pj-img" id="p-nsedu"><img src="media/cenas/nsedu.webp" srcset="media/cenas/nsedu-m.webp 800w, media/cenas/nsedu.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="nsEDU"></span>
         <span class="pj-img pj-tel"><img src="media/telemovel/nsedu-m.webp" srcset="media/telemovel/nsedu-m.webp 600w, media/telemovel/nsedu.webp 1200w" sizes="(max-width: 999px) 44vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="nsEDU no telemóvel" data-ta="mv4a"></span>
         <span class="pj-name"><b>nsEDU</b><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></span>
         <span class="pj-tp" data-t="pj4t">Gestão académica</span>
         <span class="pj-txt" data-t="pj4d">Matrículas, notas e pautas, propinas e o portal do estudante, para faculdades e escolas.</span>
       </a>
       <a class="pj" href="projeto-luxacess.html">
-        <span class="pj-img"><img src="media/cenas/luxacess.webp" srcset="media/cenas/luxacess-m.webp 800w, media/cenas/luxacess.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Luxacess Bedrooms"></span>
+        <span class="pj-img" id="p-luxacess"><img src="media/cenas/luxacess.webp" srcset="media/cenas/luxacess-m.webp 800w, media/cenas/luxacess.webp 1600w" sizes="(max-width: 999px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Luxacess Bedrooms"></span>
         <span class="pj-img pj-tel"><img src="media/telemovel/luxacess-m.webp" srcset="media/telemovel/luxacess-m.webp 600w, media/telemovel/luxacess.webp 1200w" sizes="(max-width: 999px) 44vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Luxacess Bedrooms no telemóvel" data-ta="mv5a"></span>
         <span class="pj-name"><b>Luxacess Bedrooms</b><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></span>
         <span class="pj-tp" data-t="pj5t">Loja online</span>
@@ -157,6 +158,8 @@
     </div>
   </div>
 </section>
+<nav class="segue" aria-label="Continuar" data-ta="sgN"><div class="wrap"><a href="servicos.html"><b data-t="n5">Serviços</b><span data-t="sgS">Sistemas de gestão, aplicações web, lojas online e integrações.</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></a><a href="percurso.html"><b data-t="n3">Percurso</b><span data-t="sgC">Experiência, formação e as tecnologias com que trabalho.</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-e"/></svg></a></div></nav>
+
 <section class="contact" id="contacto">
   <div class="wrap">
     <a class="big-cta disp" id="cta" href="https://wa.me/258875043136" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -189,7 +192,13 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Nuryan Sultane</span><a data-t-cv href="Nuryan-Sultane-CV.pdf" target="_blank" rel="noopener" download><span data-t="b2">Currículo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://www.linkedin.com/in/nuryan-sultane-01371044a" target="_blank" rel="noopener">LinkedIn<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://github.com/nuryansultane" target="_blank" rel="noopener">GitHub<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><button class="totop" type="button" id="cmdFoot"><span data-t="cmdHint">Atalhos</span> · <span id="cmdKey">Ctrl K</span></button><a class="totop" href="#inicio"><span data-t="top">Voltar ao topo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-n"/></svg></a></div></footer>
+<footer><div class="wrap">
+  <div class="ft-a"><p class="ft-n">Nuryan Sultane</p><p data-t="ftR">Programador full-stack em Moçambique.</p></div>
+  <nav aria-label="Páginas" data-ta="gPag"><p class="ft-h" data-t="gPag">Páginas</p><a href="index.html" data-t="cHome">Início</a><a href="servicos.html" data-t="n5">Serviços</a><a href="percurso.html" data-t="n3">Percurso</a><a href="percurso.html#stack">Stack</a><a href="contacto.html" data-t="n4">Contacto</a></nav>
+  <nav aria-label="Projetos" data-ta="gProj"><p class="ft-h" data-t="gProj">Projetos</p><a href="projeto-nserp.html">nsERP</a><a href="projeto-seaview.html">Seaview</a><a href="projeto-edufuturo.html">EduFuturo</a><a href="projeto-nsedu.html">nsEDU</a><a href="projeto-luxacess.html">Luxacess Bedrooms</a></nav>
+  <div class="ft-l"><p class="ft-h" data-t="ftL">Ligações</p><a data-t-cv href="Nuryan-Sultane-CV.pdf" target="_blank" rel="noopener" download><span data-t="b2">Currículo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://www.linkedin.com/in/nuryan-sultane-01371044a" target="_blank" rel="noopener">LinkedIn<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://github.com/nuryansultane" target="_blank" rel="noopener">GitHub<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a><a href="https://wa.me/258875043136" target="_blank" rel="noopener">WhatsApp<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ne"/></svg></a></div>
+  <div class="ft-b"><span>© 2026 Nuryan Sultane</span><button class="totop" type="button" id="cmdFoot"><span data-t="cmdHint">Atalhos</span> · <span id="cmdKey">Ctrl K</span></button><a class="totop" href="#inicio"><span data-t="top">Voltar ao topo</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-n"/></svg></a></div>
+</div></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <aside aria-label="Atalhos" data-ta="cmdHint">

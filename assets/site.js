@@ -22,7 +22,7 @@
     ld:'Portfólio · 2026',n1:'Projetos',n3:'Percurso',n4:'Contacto',h1:'Programador full-stack em Moçambique. Construo',h2:'para empresas e escolas.',avail:'Disponível',mz:'Moçambique',
     b1:'Ver projetos',b2:'Currículo',procT:'Processo',procS:'Da ideia à publicação',pc1t:'Semana 1',pc1h:'Perceber o negócio',pc1p:'Começo pelas pessoas e pelo processo: o que se vende, como se factura, onde se perde tempo. Sai daqui uma lista clara do que o sistema tem de fazer.',pc2t:'Antes do 1.º ecrã',pc2h:'Desenhar os dados',pc2p:'Modelo a base de dados antes de desenhar ecrãs. Tabelas, relações e regras certas evitam erros caros mais tarde.',pc3t:'Laravel · React · TS',pc3h:'Construir e testar',pc3p:'Laravel no servidor, React e TypeScript na interface. Cada regra importante tem um teste automático.',pc4t:'E depois',pc4h:'Publicar e acompanhar',pc4p:'Publico, formo a equipa que vai usar o sistema e continuo por perto para ajustar o que for preciso.',pr1:'Vendas e reservas num só lugar',pr2:'Factura com IVA automático',pr3:'Pagamentos por M-Pesa',pr4:'Relatórios do mês',pr5:'Funciona no telemóvel',pt1:'formação da equipa',pt2:'suporte e ajustes',hf1:'<b>4</b> sistemas completos',hf2:'<b>1300+</b> testes automáticos',hf3:'<b>4.º ano</b> de Informática',abGo:'Ver o percurso',projT:'Projetos',projS:'Cinco sistemas, dois deles feitos para clientes.',drag:'Arraste a esfera',g1:'Linguagens',g2:'Frameworks e bibliotecas',g3:'Dados, ferramentas e integrações',
     pathT:'Percurso',pathS:'Experiência e formação',tl1w:'ATUAL',tl1h:'Programador full-stack, independente',tl1p:'Sistemas e aplicações à medida para empresas e escolas, do levantamento de requisitos à publicação.',
-    tl2h:'nsERP e EduFuturo Digital',tl2p:'Concebi e desenvolvi os dois sistemas de ponta a ponta com Laravel, React e TypeScript. O nsERP é o meu projeto de monografia, testado na LemServices.',tl6h:'Luxacess Seaview Apartments',tl6p:'O site de reservas directas em português e inglês e o painel de gestão de um cliente, com apartamentos à beira-mar em Moçambique. Publicado em seaviewapart.com e verificado no Google Search Console.',tlG1:'Experiência',tlG2:'Formação',tl4h:'Assistente de gestor e decorador',tl4p:'Apoio à gestão do dia a dia e decoração de espaços e eventos. É a empresa onde o nsERP foi testado em contexto real.',tl5w:'10.ª–12.ª CLASSE',tl5h:'Escola Comunitária Margarida Naseau',tl5p:'Ensino secundário geral, da 10.ª à 12.ª classe.',tl3w:'EM CURSO · 4.º ANO',tl3h:'Licenciatura em Informática de Economia e Gestão',tl3p:'Programação, bases de dados e sistemas de informação, a par de economia, contabilidade e gestão.',
+    tl2h:'nsERP e EduFuturo Digital',tl2p:'Concebi e desenvolvi os dois sistemas de ponta a ponta com Laravel, React e TypeScript. O nsERP é o meu projeto de monografia, testado na LemServices.',tl6h:'Luxacess Seaview Apartments',tl6p:'O site de reservas directas de um cliente, em português e inglês, e o painel que o gere. Publicado em seaviewapart.com.',tlG1:'Experiência',tlG2:'Formação',tl4h:'Assistente de gestor e decorador',tl4p:'Apoio à gestão do dia a dia e decoração de espaços e eventos. É a empresa onde o nsERP foi testado em contexto real.',tl5w:'10.ª–12.ª CLASSE',tl5h:'Escola Comunitária Margarida Naseau',tl5p:'Ensino secundário geral, da 10.ª à 12.ª classe.',tl3w:'EM CURSO · 4.º ANO',tl3h:'Licenciatura em Informática de Economia e Gestão',tl3p:'Programação, bases de dados e sistemas de informação, a par de economia, contabilidade e gestão.',
     cS:'Respondo em até 24 horas.',cta1:'Vamos',cta2:'falar',fT:'Conte-me sobre o seu projeto',ty1:'Sistema de gestão',ty2:'Site ou loja online',ty3:'Aplicação web',ty4:'Vaga de emprego',ty5:'Outro',
     fN:'O seu nome',fM:'O que precisa?',fH:'A mensagem abre no WhatsApp já escrita. Só precisa de carregar em enviar.',fB:'Enviar pelo WhatsApp',phone:'Telefone',open:'Abrir',copy:'Copiar',
     cmdHint:'Atalhos',top:'Voltar ao topo',cmdP:'Escreva um comando ou procure…',k1:'navegar',k2:'abrir',k3:'fechar',close:'Fechar',cmdA:'Abrir comandos',themeA:'Mudar tema',
@@ -39,7 +39,7 @@
     ld:'Portfolio · 2026',n1:'Projects',n3:'Journey',n4:'Contact',h1:'Full-stack developer in Mozambique. I build',h2:'for companies and schools.',avail:'Available',mz:'Mozambique',
     b1:'See projects',b2:'Résumé',procT:'Process',procS:'From idea to launch',pc1t:'Week 1',pc1h:'Understand the business',pc1p:'I start with the people and the process: what is sold, how it is invoiced, where time gets lost. The result is a clear list of what the system must do.',pc2t:'Before the 1st screen',pc2h:'Design the data',pc2p:'I model the database before designing screens. The right tables, relations and rules avoid costly mistakes later.',pc3t:'Laravel · React · TS',pc3h:'Build and test',pc3p:'Laravel on the server, React and TypeScript on the interface. Every important rule has an automated test.',pc4t:'Then',pc4h:'Launch and support',pc4p:'I launch it, train the team who will use it and stay close to adjust whatever is needed.',pr1:'Sales and bookings in one place',pr2:'Invoices with automatic VAT',pr3:'M-Pesa payments',pr4:'Monthly reports',pr5:'Works on the phone',pt1:'team training',pt2:'support and tweaks',hf1:'<b>4</b> complete systems',hf2:'<b>1300+</b> automated tests',hf3:'<b>4th year</b> of Computer Science',abGo:'See my journey',projT:'Projects',projS:'Five systems, two of them built for clients.',drag:'Drag the sphere',g1:'Languages',g2:'Frameworks and libraries',g3:'Data, tools and integrations',
     pathT:'Journey',pathS:'Experience and education',tl1w:'NOW',tl1h:'Full-stack developer, freelance',tl1p:'Custom systems and applications for companies and schools, from requirements to launch.',
-    tl2h:'nsERP and EduFuturo Digital',tl2p:'I designed and built both systems end to end with Laravel, React and TypeScript. nsERP is my thesis project, piloted at LemServices.',tl6h:'Luxacess Seaview Apartments',tl6p:'A client’s direct-booking website in Portuguese and English and its management panel, for seaside apartments in Mozambique. Live at seaviewapart.com and verified in Google Search Console.',tlG1:'Experience',tlG2:'Education',tl4h:'Assistant to the manager and decorator',tl4p:'Supported day-to-day management and decorated venues and events. It is the company where nsERP was piloted in real conditions.',tl5w:'GRADES 10–12',tl5h:'Margarida Naseau Community School',tl5p:'General secondary education, grades 10 to 12.',tl3w:'IN PROGRESS · 4TH YEAR',tl3h:'Degree in Computer Science for Economics and Management',tl3p:'Programming, databases and information systems, alongside economics, accounting and management.',
+    tl2h:'nsERP and EduFuturo Digital',tl2p:'I designed and built both systems end to end with Laravel, React and TypeScript. nsERP is my thesis project, piloted at LemServices.',tl6h:'Luxacess Seaview Apartments',tl6p:'A client’s direct-booking website, in Portuguese and English, and the panel that runs it. Live at seaviewapart.com.',tlG1:'Experience',tlG2:'Education',tl4h:'Assistant to the manager and decorator',tl4p:'Supported day-to-day management and decorated venues and events. It is the company where nsERP was piloted in real conditions.',tl5w:'GRADES 10–12',tl5h:'Margarida Naseau Community School',tl5p:'General secondary education, grades 10 to 12.',tl3w:'IN PROGRESS · 4TH YEAR',tl3h:'Degree in Computer Science for Economics and Management',tl3p:'Programming, databases and information systems, alongside economics, accounting and management.',
     cS:'I reply within 24 hours.',cta1:"Let's",cta2:'talk',fT:'Tell me about your project',ty1:'Management system',ty2:'Website or online store',ty3:'Web application',ty4:'Job opportunity',ty5:'Other',
     fN:'Your name',fM:'What do you need?',fH:'The message opens in WhatsApp already written. Just press send.',fB:'Send via WhatsApp',phone:'Phone',open:'Open',copy:'Copy',
     cmdHint:'Shortcuts',top:'Back to top',cmdP:'Type a command or search…',k1:'navigate',k2:'select',k3:'close',close:'Close',cmdA:'Open commands',themeA:'Change theme',
@@ -73,6 +73,8 @@
     "mv5d":"Choose the piece, add it to the cart and check out, all from the phone's screen.","mv5c1":"Bedrooms","mv5c2":"In the cart","mv5c3":"Checkout"});
   Object.assign(I.pt,{"fmC":"Os ecrãs são os sistemas verdadeiros. Os cenários são ilustrações feitas com IA.","fmPl":"Ver o filme","fmPa":"Parar o filme","fmA":"Filme sem som, 24 segundos: os cinco sistemas, cada um num computador no lugar onde se usa. nsERP num armazém de aluguer para eventos, Seaview numa varanda sobre o mar, EduFuturo na secretária de um estudante à noite, nsEDU numa secretaria académica e Luxacess Bedrooms num quarto."});
   Object.assign(I.en,{"fmC":"The screens are the real systems. The settings are AI-made illustrations.","fmPl":"Play the film","fmPa":"Pause the film","fmA":"Silent film, 24 seconds: the five systems, each on a computer in the place where it is used. nsERP in an event-hire warehouse, Seaview on a balcony over the sea, EduFuturo on a student’s desk at night, nsEDU in a registry office and Luxacess Bedrooms in a bedroom."});
+  Object.assign(I.pt,{"pjsA":"Escolher projeto","pmA":"Ver os cinco projetos","pjPrev":"Projeto anterior","pjOut":"Outros projetos","sgN":"Continuar","sgS":"Sistemas de gestão, aplicações web, lojas online e integrações.","sgC":"Experiência, formação e as tecnologias com que trabalho.","ftR":"Programador full-stack em Moçambique.","ftL":"Ligações","tl7h":"Luxacess Bedrooms","tl7p":"A loja online de quartos e mobiliário de um cliente, com o mesmo stock do balcão. Terminada e ainda por abrir ao público."});
+  Object.assign(I.en,{"pjsA":"Choose a project","pmA":"See the five projects","pjPrev":"Previous project","pjOut":"Other projects","sgN":"Continue","sgS":"Management systems, web applications, online stores and integrations.","sgC":"Experience, education and the technologies I work with.","ftR":"Full-stack developer in Mozambique.","ftL":"Links","tl7h":"Luxacess Bedrooms","tl7p":"A client’s online bedroom and furniture shop, with the same stock as the shop floor. Finished and not yet open to the public."});
   /* a link with ?lang=en (or pt) opens the site in that language, and the choice stays */
   const pedida=(/[?&]lang=(pt|en)\b/.exec(location.search)||[])[1];if(pedida)store.set('ns-lang',pedida);
   let lang=pedida||store.get('ns-lang')||'pt';if(!I[lang])lang='pt';
@@ -225,6 +227,67 @@
     });
   })();
 
+  /* scrolls to a part of the page and leaves it clear of the header (each one's scroll-margin-top, in the CSS). The place is
+     worked out from the real scroll: Lenis keeps its own, which can be one step behind and would stop short */
+  const vai=t=>{if(!t)return;if(lenis)lenis.scrollTo(t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(t).scrollMarginTop)||0));else t.scrollIntoView({behavior:reduce?'auto':'smooth'});};
+
+  /* the bar with the five names. On a project page the name you are on comes into view. On the home page it follows the
+     projects (down the page on the computer, sideways on the phone) and jumps to each one; and the phone's row goes back
+     to the project someone returns from, with the browser's back button or with "Todos os projetos" */
+  (()=>{
+    const bar=document.querySelector('.pjs');if(!bar)return;
+    const lista=bar.querySelector('.pjs-l'),nomes=[...lista.querySelectorAll('a')],narrow=matchMedia('(max-width: 999px)');
+    const centra=(a,logo)=>{if(lista.scrollWidth>lista.clientWidth+2)lista.scrollTo({left:a.offsetLeft-(lista.clientWidth-a.offsetWidth)/2,behavior:logo||reduce?'auto':'smooth'});};
+    const row=document.querySelector('.pj-grid');
+    if(!row){const a=lista.querySelector('[aria-current]');if(a)centra(a,true);return;}
+    /* the address (#p-nsedu) is on the card's picture, not on the link: a direct link would leave a focus frame around the card */
+    const sitios=nomes.map(a=>document.querySelector(a.getAttribute('href'))),cards=sitios.map(s=>s.closest('.pj')),sitio=i=>cards[i].offsetLeft-cards[0].offsetLeft;
+    let cur=-1;
+    const marca=k=>{if(k===cur)return;cur=k;nomes.forEach((a,i)=>{if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});if(k>=0)centra(nomes[k]);};
+    const segue=()=>{let k=-1;
+      if(narrow.matches){const x=row.scrollLeft;if(x>=row.scrollWidth-row.clientWidth-4)k=cards.length-1;else{let m=1e9;cards.forEach((c,i)=>{const d=Math.abs(sitio(i)-x);if(d<m){m=d;k=i;}});}}
+      else{const y=innerHeight*.45;cards.forEach((c,i)=>{if(c.getBoundingClientRect().top<=y)k=i;});bar.classList.toggle('presa',bar.getBoundingClientRect().top<=62&&scrollY>0);}
+      marca(k);};
+    nomes.forEach((a,i)=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();
+      if(narrow.matches)row.scrollTo({left:sitio(i),behavior:reduce?'auto':'smooth'});else vai(sitios[i]);
+      if(!e.detail)cards[i].focus({preventScroll:true});}));
+    const ses=v=>{try{if(v==null)return +sessionStorage.getItem('ns-pj')||0;sessionStorage.setItem('ns-pj',Math.round(v));}catch(e){}return 0;};
+    addEventListener('pagehide',()=>ses(row.scrollLeft));
+    const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],i=sitios.findIndex(c=>'#'+c.id===location.hash);
+    if(narrow.matches){if(nav&&nav.type==='back_forward')row.scrollLeft=ses();else if(i>=0)row.scrollLeft=sitio(i);}
+    row.addEventListener('scroll',segue,{passive:true});addEventListener('scroll',segue,{passive:true});addEventListener('resize',segue);segue();
+  })();
+
+  /* "Projetos" in the header: the arrow, or the mouse resting on the word, opens the five projects under the header.
+     Esc, a click outside, scrolling away or moving on with the keyboard closes it */
+  (()=>{
+    const b=document.getElementById('pmBtn'),hd=document.querySelector('.nav');if(!b||!hd)return;
+    const w=b.parentNode,PJ=[['nserp','nsERP'],['seaview','Seaview'],['edufuturo','EduFuturo'],['nsedu','nsEDU'],['luxacess','Luxacess Bedrooms']],pag=location.pathname.split('/').pop();
+    let p=null,t=0,aberto=false,quando=0,y0=0;
+    const faz=()=>{if(p)return;p=document.createElement('div');p.className='pm';p.id='pm';p.hidden=true;p.setAttribute('role','group');p.dataset.ta='gProj';p.setAttribute('aria-label',L().gProj);
+      p.innerHTML='<div class="wrap">'+PJ.map(([k,n],i)=>'<a href="projeto-'+k+'.html"'+(pag==='projeto-'+k+'.html'?' aria-current="page"':'')+'><span class="pm-i"><img src="media/cenas/'+k+'-m.webp" width="800" height="500" alt=""></span><b>'+n+'</b><small data-t="pj'+(i+1)+'t">'+L()['pj'+(i+1)+'t']+'</small></a>').join('')+'</div>';
+      hd.appendChild(p);b.setAttribute('aria-controls','pm');
+      p.addEventListener('pointerenter',()=>clearTimeout(t));p.addEventListener('pointerleave',sai);};
+    const abre=foco=>{clearTimeout(t);faz();if(!aberto){aberto=true;quando=Date.now();y0=scrollY;p.hidden=false;hd.classList.add('aberta');b.setAttribute('aria-expanded','true');}if(foco)p.querySelector('a').focus({preventScroll:true});};
+    const fecha=volta=>{clearTimeout(t);if(!aberto)return;aberto=false;const dentro=p.contains(document.activeElement);p.hidden=true;hd.classList.remove('aberta');b.setAttribute('aria-expanded','false');if(volta&&dentro)b.focus({preventScroll:true});};
+    function sai(e){if(e.pointerType!=='mouse')return;clearTimeout(t);t=setTimeout(fecha,260);}
+    hd.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')faz();},{once:true});
+    w.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(t);t=setTimeout(abre,120);});
+    w.addEventListener('pointerleave',sai);
+    /* the mouse has just opened it: the click that follows does not close it */
+    b.addEventListener('click',e=>{if(aberto&&Date.now()-quando>400)fecha();else abre(!e.detail);});
+    w.querySelector('a').addEventListener('click',()=>fecha());
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&aberto)fecha(true);});
+    hd.addEventListener('focusout',e=>{const r=e.relatedTarget;if(aberto&&r&&!p.contains(r)&&!w.contains(r))fecha();});
+    document.addEventListener('pointerdown',e=>{if(aberto&&!p.contains(e.target)&&!w.contains(e.target))fecha();});
+    addEventListener('scroll',()=>{if(aberto&&Math.abs(scrollY-y0)>60)fecha(true);},{passive:true});
+    addEventListener('pageshow',e=>{if(e.persisted)fecha();});
+  })();
+
+  /* a page is fetched while the pointer rests on its link, so it opens at once (Chrome and Edge; the others ignore it) */
+  if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){const r=document.createElement('script');r.type='speculationrules';
+    r.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*.html'},{not:{selector_matches:'[target=_blank]'}}]},eagerness:'moderate'}]});document.body.appendChild(r);}
+
   /* phones and tablets: the rows that scroll sideways (the CSS) get their dots, and each project's row of steps
      follows the screen (the autoplay moves the row) and drives it (the card a swipe settles on becomes the step) */
   (()=>{
@@ -240,7 +303,7 @@
       row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
     };
     const svc=document.querySelector('.svc-grid');if(svc)dots(svc,[...svc.children],'svc-dots');
-    const tl=document.getElementById('tl');if(tl)dots(tl,[...tl.querySelectorAll(':scope > li')]);const pj=document.querySelector('.pj-grid');if(pj)dots(pj,[...pj.children]);
+    const tl=document.getElementById('tl');if(tl)dots(tl,[...tl.querySelectorAll(':scope > li')]);
     /* the row of phone screens has nothing to press inside, so where it scrolls the keyboard must reach the row itself */
     const mv=document.querySelector('.mv-row');if(mv){dots(mv,[...mv.children]);const foco=()=>{if(narrow.matches)mv.tabIndex=0;else mv.removeAttribute('tabindex');};narrow.addEventListener('change',foco);foco();}
     document.querySelectorAll('.tour').forEach(tour=>{
@@ -403,7 +466,7 @@ void main(){
   const cmd=document.getElementById('cmd'),cIn=document.getElementById('cmdIn'),cList=document.getElementById('cmdList'),cmdBtn=document.getElementById('cmdBtn');
   const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
   if(fine)cmdBtn.textContent=mac?'⌘K':'Ctrl K';else{cmdBtn.classList.add('menu');cmdBtn.innerHTML='<span class="mm-rot">Menu</span><svg class="mm-ham" viewBox="0 0 16 16" aria-hidden="true"><path class="l1" d="M2 5.5h12"/><path class="l2" d="M2 10.5h12"/></svg>';}document.getElementById('cmdKey').textContent=mac?'⌘K':'Ctrl K';
-  const goTo=sel=>{const t=document.querySelector(sel);if(!t)return;if(lenis)lenis.scrollTo(t);else t.scrollIntoView({behavior:reduce?'auto':'smooth'});};
+  const goTo=sel=>vai(document.querySelector(sel));
   const clickEl=sel=>{const el=document.querySelector(sel);if(el)el.click();};
   const goPage=(pag,sel)=>{if(sel&&document.querySelector(sel)){goTo(sel);return;}location.href=pag+(sel||'');};
   const playOn=(pag,sel)=>{const el=document.querySelector(sel);if(el)el.click();else location.href=pag;};
@@ -472,7 +535,7 @@ void main(){
       gsap.fromTo(mm,{opacity:0,y:-8,scale:.96},{opacity:1,y:0,scale:1,duration:.4,ease:'expo.out'});
       gsap.fromTo(mm.querySelectorAll('a'),{opacity:0,y:-6},{opacity:1,y:0,duration:.45,ease:'expo.out',stagger:.03,delay:.05});
     }
-    const a=mm.querySelector('[aria-current=page]')||mm.querySelector('a');if(a)a.focus({preventScroll:true});
+    const a=mm.querySelector('[aria-current]')||mm.querySelector('a');if(a)a.focus({preventScroll:true});
   }
   function fecharMenu(logo){
     if(!mm||!mmAberto)return;mmAberto=false;cmdBtn.setAttribute('aria-expanded','false');mmRotulo();
@@ -495,8 +558,13 @@ void main(){
     mm.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href);}catch(x){return;}
       const p=s=>s.replace(/index\.html$/,'');if(p(u.pathname)===p(location.pathname)){fecharMenu(true);if(!u.hash){e.preventDefault();goTo('#inicio');}}},true);
     mm.querySelectorAll('[data-f]').forEach(a=>{if(a.dataset.f===aquiF)a.setAttribute('aria-current','page');});
+    /* on a project page, "Projetos" is where you are */
+    if(/^projeto-/.test(aquiF))mm.querySelector('a[href="index.html#projetos"]')?.setAttribute('aria-current','true');
     addEventListener('pageshow',e=>{if(e.persisted)fecharMenu(true);});
   }
+
+  /* the footer marks the page you are on; pressing it goes back to the top instead of loading the page again */
+  document.querySelectorAll('footer nav a').forEach(a=>{if(a.getAttribute('href')!==aquiF)return;a.setAttribute('aria-current','page');a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();goTo('#inicio');});});
 
   applyLang();
   /* on the phone the process and the timeline slide sideways: the keyboard can reach them too */
@@ -505,7 +573,7 @@ void main(){
   if(reduce||!window.gsap){root.classList.remove('loading','trace');document.querySelectorAll('.pc').forEach(p=>p.classList.add('is-on'));return;}
   gsap.registerPlugin(ScrollTrigger);
   if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-    const here=p=>p.replace(/index\.html$/,'');document.querySelectorAll('a[href*="#"]').forEach(a=>{let u;try{u=new URL(a.href);}catch(e){return;}if(!u.hash||here(u.pathname)!==here(location.pathname))return;a.addEventListener('click',e=>{const t=document.querySelector(u.hash);if(t){e.preventDefault();lenis.scrollTo(t);}});});}
+    const here=p=>p.replace(/index\.html$/,'');document.querySelectorAll('a[href*="#"]').forEach(a=>{let u;try{u=new URL(a.href);}catch(e){return;}if(!u.hash||here(u.pathname)!==here(location.pathname))return;a.addEventListener('click',e=>{const t=document.querySelector(u.hash);if(t){e.preventDefault();vai(t);}});});}
 
   /* hero photo: the portrait is written in code, then rendered into the photo */
   const trace=(()=>{const ph=document.getElementById('hphoto'),img=ph&&ph.querySelector('img');
@@ -574,10 +642,12 @@ void main(){
   })();
 
   /* intro after loader */
-  const intro=()=>!document.getElementById('hero')?gsap.timeline({defaults:{ease:'expo.out'}}).from('.nav .wrap > *',{y:-20,opacity:0,duration:1,stagger:.06}).from('.pg-in',{y:30,opacity:0,duration:1.1,stagger:.08},'-=.8'):gsap.timeline({defaults:{ease:'expo.out'}})
+  /* the header comes in only on the first page of a visit; from one page to the next it stays where it is */
+  const cab=()=>root.classList.contains('loading')?gsap.from('.nav > .wrap > *',{y:-20,opacity:0,duration:1,stagger:.06,ease:'expo.out'}):[];
+  const intro=()=>!document.getElementById('hero')?gsap.timeline({defaults:{ease:'expo.out'}}).add(cab()).from('.pg-in',{y:30,opacity:0,duration:1.1,stagger:.08},root.classList.contains('loading')?.3:0):gsap.timeline({defaults:{ease:'expo.out'}})
     .from('#name .ch',{yPercent:120,rotate:8,duration:1.4,stagger:.04})
     .from('.h-in',{y:30,opacity:0,duration:1.1,stagger:.08},'-=1.1')
-    .from('.nav .wrap > *',{y:-20,opacity:0,duration:1,stagger:.06},'-=1.1')
+    .add(cab(),'-=1.1')
     .add(trace?()=>trace.play():gsap.from('#hphoto',{xPercent:12,opacity:0,duration:1.8}),.1)
     .from('.h-luz',{opacity:0,duration:2},0)
     .from('.rails',{y:24,duration:1.2},'-=1.2')
