@@ -663,7 +663,8 @@ void main(){
   /* hero parts drift on scroll */
   if(document.getElementById('hero')){gsap.to('#name .mask:first-child .ln',{xPercent:-10,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('#name .mask:nth-child(2) .ln',{xPercent:8,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('#hphoto',{yPercent:8,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  /* on the phone the portrait stands on a line above the buttons, so it stays with them */
+  if(innerWidth>640)gsap.to('#hphoto',{yPercent:8,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('#hero .wrap',{opacity:.2,y:-60,ease:'none',scrollTrigger:{trigger:'#hero',start:'center top',end:'bottom top',scrub:true}});}
 
   /* processo: pinned horizontal scroll on wide screens, stacked cards on phones */
