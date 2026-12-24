@@ -94,10 +94,11 @@ h1,h2,h3,p,ul,ol{margin:0}
 /* hero: the name on the left, the portrait on the right, in front of a lit studio wall */
 .hero{position:relative;min-height:min(93svh,960px);display:flex;align-items:stretch;overflow:hidden;isolation:isolate;background:var(--hbg)}
 .h-luz{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(56% 78% at 78% 44%,var(--luz) 0,var(--luz2) 46%,transparent 78%)}
-.h-photo{position:absolute;z-index:0;bottom:0;right:max(-2vw,-28px);height:min(88%,900px);aspect-ratio:1745/2281;pointer-events:none;will-change:transform}
-.h-photo img{display:block;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%);}
-.trace .h-photo img,.h-photo.tracing img{-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(180deg,#000 calc(var(--sy,0%) - 4%),transparent var(--sy,0%));mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(180deg,#000 calc(var(--sy,0%) - 4%),transparent var(--sy,0%));-webkit-mask-composite:source-in;mask-composite:intersect}
-.h-photo .h-code{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 97%),linear-gradient(180deg,transparent calc(var(--sy,0%) - 1%),#000 calc(var(--sy,0%) + 3%));mask-image:linear-gradient(180deg,#000 74%,transparent 97%),linear-gradient(180deg,transparent calc(var(--sy,0%) - 1%),#000 calc(var(--sy,0%) + 3%));-webkit-mask-composite:source-in;mask-composite:intersect;transition:opacity .6s ease}
+.h-photo{position:absolute;z-index:0;bottom:-6px;right:max(-2vw,-28px);height:min(88%,900px);aspect-ratio:1745/2281;pointer-events:none;will-change:transform}
+/* the portrait stands on the line of the technologies: it does not fade away */
+.h-photo img{display:block;height:100%;width:auto;max-width:none}
+.trace .h-photo img,.h-photo.tracing img{-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--sy,0%) - 4%),transparent var(--sy,0%));mask-image:linear-gradient(180deg,#000 calc(var(--sy,0%) - 4%),transparent var(--sy,0%))}
+.h-photo .h-code{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--sy,0%) - 1%),#000 calc(var(--sy,0%) + 3%));mask-image:linear-gradient(180deg,transparent calc(var(--sy,0%) - 1%),#000 calc(var(--sy,0%) + 3%));transition:opacity .6s ease}
 .h-scan{position:absolute;left:6%;right:6%;top:var(--sy,0%);height:2px;margin-top:-1px;pointer-events:none;opacity:0;transition:opacity .4s;background:linear-gradient(90deg,transparent,var(--acc2) 22%,#fff 50%,var(--acc2) 78%,transparent);box-shadow:0 0 22px 3px color-mix(in srgb,var(--acc) 55%,transparent)}
 .h-photo.scanning .h-scan{opacity:1}
 .h-build{position:absolute;left:2%;bottom:24%;display:none;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;color:var(--fg);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s var(--ease)}
@@ -128,18 +129,20 @@ h1,h2,h3,p,ul,ol{margin:0}
   .hero .wrap{justify-content:flex-start}
   .name{font-size:clamp(2.6rem,12vw,7rem)}
 }
-@media(min-width:641px) and (max-width:999px){.h-photo{height:62%;right:-14vw}.name{font-size:min(10.5vw,6rem)}}
-/* phones: the name first, on a clean ground; the portrait below it with the sentence at its side; the buttons where the jacket fades */
+@media(min-width:641px) and (max-width:999px){.h-photo{height:62%;right:-14vw}.name{font-size:min(10.5vw,6rem)}.h-facts{max-width:46vw}}
+/* phones: the name first, on a clean ground; the portrait below it with the sentence at its side; the buttons under the line it stands on */
 @media(max-width:640px){
-  .hero{--fh:min(47svh,410px)}
+  .hero{--fh:min(45svh,410px)}
   .h-photo{top:calc(100px + 25vw);bottom:auto;height:var(--fh);right:-17vw}
+  .h-photo::after{content:"";position:absolute;top:100%;left:-100vw;right:-100vw;height:1px;background:var(--line)}
   .h-luz{background:radial-gradient(90% 46% at 72% 46%,var(--luz) 0,var(--luz2) 50%,transparent 82%)}
   .hero .wrap{padding-top:96px}
   .h-copy{gap:0}
   .name{order:-1;font-size:14.4vw}
-  .say{max-width:19ch;font-size:1.06rem;min-height:calc(var(--fh) - 34px);padding-top:34px}
+  .say{max-width:19ch;font-size:1.06rem;min-height:calc(var(--fh) + 20px);padding-top:34px}
   .h-foot{padding-top:18px}
 }
+@media(max-width:350px){.h-photo{right:-26vw}.say{font-size:1rem}}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .h-facts{list-style:none;padding:0;margin:clamp(18px,2.6vh,26px) 0 0;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:1rem;color:var(--muted)}
 .h-facts b{color:var(--fg);font-weight:600}
