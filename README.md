@@ -17,7 +17,7 @@ Portfólio pessoal de **Nuryan Sultane**, programador full-stack em Moçambique.
 - Modo claro e escuro
 - Português e inglês (`?lang=en` abre o site directamente em inglês)
 - Esfera 3D de tecnologias em Canvas, sem bibliotecas 3D
-- Filme dos cinco sistemas na página inicial: sem som, só toca enquanto se vê e pára com menos movimento ou poupança de dados
+- Cada projeto abre no próprio ecrã e a câmara recua até ao sítio onde se usa: quatro segundos, sem som, uma vez; com menos movimento, poupança de dados ou ligação lenta fica só a imagem
 - Cada projeto no computador e no telemóvel: duas fotografias por projeto na página inicial, e um bloco «No telemóvel» e um vídeo curto em cada página de projeto
 - Animações ligadas à rolagem (GSAP + ScrollTrigger) e rolagem suave (Lenis)
 - Paleta de comandos (Ctrl/⌘ + K)
@@ -36,7 +36,7 @@ Site estático: não precisa de build nem de servidor. Basta abrir o `index.html
 
 - **Currículo**: os textos estão em `fontes/cv/gerar.mjs`; `node fontes/cv/gerar.mjs` faz os dois PDF.
 - **Imagens de partilha** (WhatsApp, LinkedIn): `node fontes/partilha/gerar.js`.
-- **Capas dos projetos e filme**: `fontes/cenas/LEIA-ME.md`. Os ecrãs são capturas reais; os cenários são ilustrativos.
+- **Cenas dos projetos**: `fontes/cenas/LEIA-ME.md`. Os ecrãs são capturas reais; os cenários são ilustrativos.
 
 Os dois primeiros precisam do [Playwright](https://playwright.dev/).
 

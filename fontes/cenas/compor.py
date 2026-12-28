@@ -2,11 +2,11 @@
 
 As fotografias (cena-*.webp) foram geradas com o ecrã em branco; tudo o que se vê no ecrã é uma captura real.
   python3 compor.py capas            as capas dos cartões (media/cenas/)
-  python3 compor.py cena <nome> <pasta>   um trecho do filme; com `fim <pasta>`, o cartão do fim (ver filme.sh)
+  python3 compor.py palco <nome> <pasta>  a abertura de um projeto na página inicial (ver palco.sh)
 A pasta das gravações (ui-*.mp4) indica-se em UI=...; ver LEIA-ME.md.
 """
 import os, sys, subprocess, cv2, numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI)); UI = os.environ.get('UI', AQUI)
 M = os.path.join(RAIZ, 'media')
 def F(n, t, v=None):
@@ -16,7 +16,7 @@ def F(n, t, v=None):
 
 # quad: os cantos do ecrã na fotografia (2048 x 1152), a partir de cima à esquerda; ver cantos.py
 # barra: altura da barra do navegador sobre 1080 (os portáteis 16:10 levam-na, para a página não se deformar)
-# capa: (centro x, centro y, largura) do recorte do cartão; filme: (cx, cy, largura) no princípio e no fim
+# capa: (centro x, centro y, largura) do recorte; filme: (cx, cy, largura) no princípio e no fim
 CENAS = {
  'nserp':    dict(n='01', nome='nsERP', tipo='Gestão empresarial', quad=[[452.6,449],[1379,396.5],[1407,907],[490.9,975.5]], barra=0, ui='ui-nserp.mp4', t0=.4, tcapa=.05, ganho=(.965,.985,1.0), grao=5.5, capa=(960,590,1720), filme=((1010,580,2010),(930,672,1290))),
  'seaview':  dict(n='02', nome='Seaview', tipo='Reservas directas', quad=[[459.4,216.3],[1660,202.2],[1690.6,954.5],[445.5,971.5]], barra=104, titulo='seaviewapart.com', ui='ui-seaview.mp4', t0=.7, tcapa=.6, ganho=(.95,.98,1.0), grao=4, capa=(1010,575,1840), filme=((1024,576,2040),(1066,590,1490))),
@@ -89,39 +89,20 @@ class Cena:
         o += gr[...,None]*s.c['grao']*(.55+.45*(1-l))*(1-.75*ma)
         return np.clip(o, 0, 255)
 
-# --- o filme: cada cena começa com o sistema a encher o ecrã e a câmara recua até ao sítio onde ele se usa
-FPS, DUR, PARADO, RECUO = 30, 4.3, .85, 1.75
+# --- a abertura de cada projeto: começa com o sistema a encher o ecrã e a câmara recua até ao sítio onde ele se usa
+FPS, DUR, PARADO, RECUO = 30, 4.0, .3, 1.75
 def suave(x): x = min(1, max(0, x)); return x*x*x*(x*(6*x-15)+10)
-def letras(n, nome, W, H):
-    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); k = W/1920
-    d.text((84*k, H-236*k), n, font=F('ibm-plex-mono-500.ttf', int(42*k)), fill=(255,255,255,215))
-    d.text((78*k, H-184*k), nome, font=F('archivo.ttf', int(98*k), [800, 118]), fill=(255,255,255,255)); a = np.array(im).astype(np.float32)
-    return a[...,2::-1], a[...,3:]/255
-def cena(k, pasta, W=1920, H=1080):
-    s = Cena(k, DUR); c = s.c; C0 = s.cheio(W, H); L, La = letras(c['n'], c['nome'], W, H); N = int(DUR*FPS); lg = lambda q: np.linalg.norm(q[1]-q[0])
-    yy = np.linspace(0, 1, H)[:,None]; xx = np.linspace(0, 1, W)[None]; sombra = (np.clip((yy-.52)/.48, 0, 1)**1.5*np.clip(1.25-xx*1.15, 0, 1)).astype(np.float32)[...,None]
+def palco(k, pasta, W=1920, H=1080):
+    s = Cena(k, DUR); c = s.c; C0 = s.cheio(W, H); N = int(DUR*FPS); lg = lambda q: np.linalg.norm(q[1]-q[0])
     def cantos(t):
         cx, cy, w = c['filme'][0]; v = 1+.045*max(0, DUR-t)/DUR                             # no fim a câmara ainda recua um pouco
         C1 = s.fixa((cx, cy, w/v), W, H); u = suave((t-PARADO)/RECUO); r = lg(C1)/lg(C0); m = (r**u-1)/(r-1); return C0+(C1-C0)*m
-    p = subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',os.path.join(pasta, f'f-{k}.mp4')], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',os.path.join(pasta, f'p-{k}.mp4')], stdin=subprocess.PIPE)
     for i in range(N):
         t = i/FPS; mexe = np.abs(cantos(t+.5/FPS)-cantos(t)).max(); n = 1 if mexe < 2.5 else 3 if mexe < 9 else 5
         o = sum(s.quadro(t, cantos(t+(j/n)*.5/FPS), W, H, i) for j in range(n))/n             # obturador de 180 graus
-        a = suave((t-PARADO-RECUO*.62)/.6)
-        if a > 0:
-            o = o*(1-sombra*.62*a); dy = int(round((1-a)*22*W/1920)); al = np.roll(La, dy, 0)*a; o = o*(1-al)+np.roll(L, dy, 0)*al
         p.stdin.write(np.clip(o, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait(); print(k, N, 'fotogramas')
-
-def fim(pasta, W=1920, H=1080, dur=2.2):
-    """Cartão do fim: o nome e o endereço, com as cores do site."""
-    im = Image.new('RGB', (W, H)); d = ImageDraw.Draw(im); f = F('archivo.ttf', 168, [800, 118]); y = 372
-    for l in ('Nuryan', 'Sultane'): d.text((92, y), l, font=f, fill='#f3f4f7'); y += 158
-    d.text((100, 770), 'nuryansultane.github.io', font=F('ibm-plex-mono-500.ttf', 34), fill='#8ea2ff'); a = np.array(im)[..., ::-1].astype(np.float32); base = np.float32([11, 9, 8])
-    p = subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',os.path.join(pasta, 'f-fim.mp4')], stdin=subprocess.PIPE)
-    for i in range(int(dur*FPS)):
-        t = i/FPS; k = suave(t/.5)*(1-suave((t-dur+.35)/.3)); p.stdin.write(np.clip(base+a*k, 0, 255).astype(np.uint8).tobytes())
-    p.stdin.close(); p.wait()
 
 def capas():
     os.makedirs(os.path.join(M, 'cenas'), exist_ok=True)
@@ -132,5 +113,4 @@ def capas():
 
 if __name__ == '__main__':
     if sys.argv[1] == 'capas': capas()
-    elif sys.argv[1] == 'fim': fim(sys.argv[2])
-    else: cena(sys.argv[2], sys.argv[3])
+    else: palco(sys.argv[2], sys.argv[3])
