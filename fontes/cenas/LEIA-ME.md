@@ -1,8 +1,8 @@
 # As cenas dos projetos: as aberturas da página inicial e as capas
 
 Cada projeto aparece num computador e num telemóvel, no lugar onde se usa. **O que está no ecrã é o sistema verdadeiro** (gravações e
-capturas, com dados de demonstração); **os cenários são ilustrativos**: imagens
-com o ecrã em branco e sem pessoas, marcas ou texto. A página diz isso por baixo dos projetos.
+capturas, com dados de demonstração); **os cenários são ilustrativos**: imagens com o ecrã em branco, sem pessoas, marcas ou
+texto. A página diz isso por baixo dos projetos.
 
 | Ficheiro | O que é |
 |---|---|

@@ -36,7 +36,7 @@ Site estático: não precisa de build nem de servidor. Basta abrir o `index.html
 
 - **Currículo**: os textos estão em `fontes/cv/gerar.mjs`; `node fontes/cv/gerar.mjs` faz os dois PDF.
 - **Imagens de partilha** (WhatsApp, LinkedIn): `node fontes/partilha/gerar.js`.
-- **Cenas dos projetos**: `fontes/cenas/LEIA-ME.md`. Os ecrãs são capturas reais; os cenários são ilustrativos.
+- **Cenas dos projetos**: `fontes/cenas/LEIA-ME.md`. Os ecrãs são capturas dos sistemas verdadeiros; os cenários são ilustrativos.
 
 Os dois primeiros precisam do [Playwright](https://playwright.dev/).
 
