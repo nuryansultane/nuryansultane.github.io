@@ -3,7 +3,7 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PdGLyw03swUecUX2KqLG1tYD03KQe9CnfmlmALfWs/c=' 'sha256-jeBqtsVzL3vCalu68Nrqoof4DRiYkUJOqYxZq7GedF8=' 'sha256-R0r8C88RTpqsq7rQc74/eOd8IIYwfcthvOxKnUgmukY='; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PdGLyw03swUecUX2KqLG1tYD03KQe9CnfmlmALfWs/c=' 'sha256-jeBqtsVzL3vCalu68Nrqoof4DRiYkUJOqYxZq7GedF8=' 'sha256-R0r8C88RTpqsq7rQc74/eOd8IIYwfcthvOxKnUgmukY='; style-src 'self' 'sha256-HZ4rB03Xrq48TXRrshZ0A/rzCbrI8O6Hcrjxi45i7Q8='; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-en="Nuryan Sultane · Full-stack Developer">Nuryan Sultane · Programador Full-stack</title>
 <meta name="description" content="Nuryan Sultane, programador full-stack em Moçambique. Sistemas de gestão e aplicações web com Laravel, React, TypeScript e MariaDB.">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pt_PT">
 <meta property="og:url" content="https://nuryansultane.github.io/">
 <meta property="og:title" content="Nuryan Sultane · Programador Full-stack">
-<meta property="og:description" content="Sistemas de gestão e aplicações web com Laravel, React e TypeScript. Projetos: nsERP, Seaview, EduFuturo Digital e nsEDU.">
+<meta property="og:description" content="Sistemas de gestão e aplicações web com Laravel, React e TypeScript. Projetos: o nsERP, em uso em três empresas, o EduFuturo Digital e o nsEDU.">
 <meta property="og:image" content="https://nuryansultane.github.io/media/og-nuryan.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -29,9 +29,10 @@
 <link rel="preload" as="image" href="media/me-suit-m.webp" imagesrcset="media/me-suit-m.webp 842w, media/me-suit.webp 1745w" imagesizes="(max-width: 640px) 70vw, 48vw" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nuryan Sultane","jobTitle":"Programador Full-stack","description":"Nuryan Sultane, programador full-stack em Moçambique. Sistemas de gestão e aplicações web com Laravel, React, TypeScript e MariaDB.","url":"https://nuryansultane.github.io/","image":"https://nuryansultane.github.io/media/og-nuryan.jpg","email":"mailto:sultanenuryan8@gmail.com","telephone":"+258875043136","address":{"@type":"PostalAddress","addressCountry":"MZ"},"sameAs":["https://github.com/nuryansultane","https://www.linkedin.com/in/nuryan-sultane-01371044a"],"knowsAbout":["Laravel","React","TypeScript","PHP","Inertia.js","MariaDB","Tailwind CSS","Sistemas de gestão (ERP)"]}</script>
 <script>(()=>{var o=document.documentElement;var n=(e,c)=>({read(){try{let t=localStorage.getItem(e);return c.includes(t)?t:null}catch{return null}},keep(t){try{localStorage.setItem(e,t)}catch{}}}),s=n("ns-theme",["light","dark"]),l=n("ns-lang",["pt","en"]),m=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark",r=()=>s.read()??m(),u=()=>{var e;return((e=/[?&]lang=(pt|en)(?:&|$)/.exec(location.search))==null?void 0:e[1])??null},a=()=>u()??l.read()??"pt";var d=1500;o.dataset.theme=r();a()==="en"&&(o.classList.add("waits-language"),setTimeout(()=>o.classList.remove("waits-language"),d));})();</script>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=800dc9de">
+<link rel="stylesheet" href="assets/site.css?v=9a28c298">
 </head>
 <body data-page="inicio">
 <svg class="sprite" aria-hidden="true">
@@ -92,7 +93,7 @@
       <nav class="header-nav" aria-label="Principal" data-en-label="Main">
         <span class="header-projects" id="header-projects">
           <a class="rolling-link" href="index.html#projetos" data-page="projetos"><span data-en="Projects">Projetos</span><span aria-hidden="true" data-en="Projects">Projetos</span></a>
-          <button class="header-projects-button" id="projects-button" type="button" aria-expanded="false" aria-controls="projects-panel" aria-label="Ver os cinco projetos" data-en-label="See the five projects"><svg class="icon icon-chevron-down" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-chevron-down"/></svg></button>
+          <button class="header-projects-button" id="projects-button" type="button" aria-expanded="false" aria-controls="projects-panel" aria-label="Ver todos os projetos" data-en-label="See all the projects"><svg class="icon icon-chevron-down" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-chevron-down"/></svg></button>
         </span>
         <a class="rolling-link" href="servicos.html" data-page="servicos"><span data-en="Services">Serviços</span><span aria-hidden="true" data-en="Services">Serviços</span></a>
         <a class="rolling-link" href="percurso.html#stack" data-page="percurso" data-section="stack"><span>Stack</span><span aria-hidden="true">Stack</span></a>
@@ -115,10 +116,20 @@
         <b>nsERP</b>
         <small data-en="Business management">Gestão empresarial</small>
       </a>
+      <a href="projeto-lemservices.html">
+        <span class="projects-panel-photo"><img src="media/lemservices/computer-m.webp" width="800" height="500" loading="lazy" alt=""></span>
+        <b>LemServices</b>
+        <small data-en="Event hire">Aluguer para eventos</small>
+      </a>
       <a href="projeto-seaview.html">
         <span class="projects-panel-photo"><img src="media/seaview/computer-m.webp" width="800" height="500" loading="lazy" alt=""></span>
         <b>Seaview</b>
         <small data-en="Direct bookings">Reservas directas</small>
+      </a>
+      <a href="projeto-luxacess.html">
+        <span class="projects-panel-photo"><img src="media/luxacess/computer-m.webp" width="800" height="500" loading="lazy" alt=""></span>
+        <b>Luxacess Bedrooms</b>
+        <small data-en="Online shop">Loja online</small>
       </a>
       <a href="projeto-edufuturo.html">
         <span class="projects-panel-photo"><img src="media/edufuturo/computer-m.webp" width="800" height="500" loading="lazy" alt=""></span>
@@ -129,11 +140,6 @@
         <span class="projects-panel-photo"><img src="media/nsedu/computer-m.webp" width="800" height="500" loading="lazy" alt=""></span>
         <b>nsEDU</b>
         <small data-en="Academic management">Gestão académica</small>
-      </a>
-      <a href="projeto-luxacess.html">
-        <span class="projects-panel-photo"><img src="media/luxacess/computer-m.webp" width="800" height="500" loading="lazy" alt=""></span>
-        <b>Luxacess Bedrooms</b>
-        <small data-en="Online shop">Loja online</small>
       </a>
     </div>
   </div>
@@ -155,7 +161,7 @@
         <a class="button magnetic" href="Nuryan-Sultane-CV.pdf" data-en-href="Nuryan-Sultane-CV-EN.pdf" target="_blank" rel="noopener" download><span data-en="Résumé">Currículo</span><svg class="icon icon-button-diagonal" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-button-diagonal"/></svg></a>
       </div>
       <ul class="hero-facts hero-enter">
-        <li data-en-rich="**4** complete systems"><b>4</b> sistemas completos</li>
+        <li data-en-rich="**3** companies use nsERP"><b>3</b> empresas usam o nsERP</li>
         <li data-en-rich="**1300+** automated tests"><b>1300+</b> testes automáticos</li>
         <li data-en-rich="**4th year** of Computer Science"><b>4.º ano</b> de Informática</li>
       </ul>
@@ -202,81 +208,88 @@
   <div class="container">
     <div class="section-title">
       <h2 class="display-text section-heading kinetic" data-en="Projects">Projetos</h2>
-      <span class="note" data-en="Five systems, two of them built for clients.">Cinco sistemas, dois deles feitos para clientes.</span>
+      <span class="note" data-en="A management system, the companies that use it and two systems for education.">Um sistema de gestão, as empresas que o usam e dois sistemas para o ensino.</span>
     </div>
     <div class="project-list">
-      <article class="project-card project-card-large" id="p-seaview">
+      <article class="project-card project-card-large" id="p-nserp">
         <div class="project-card-scenes">
-          <span class="project-card-scene project-card-computer" data-opening="media/seaview/opening"><img src="media/seaview/opening-end-m.webp" srcset="media/seaview/opening-end-m.webp 1280w, media/seaview/opening-end.webp 1920w" sizes="(max-width: 759px) 100vw, (max-width: 999px) 66vw, 64vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Seaview num portátil, numa varanda sobre o mar: a página inicial" data-en-alt="Seaview on a laptop on a balcony over the sea: the home page"></span>
-          <span class="project-card-scene project-card-phone"><img src="media/seaview/phone-m.webp" srcset="media/seaview/phone-m.webp 600w, media/seaview/phone.webp 1200w" sizes="(max-width: 759px) 44vw, (max-width: 999px) 32vw, 30vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Seaview no telemóvel: a página inicial" data-en-alt="Seaview on a phone: the home page"></span>
-        </div>
-        <div class="project-card-heading">
-          <h3 class="project-card-name"><a href="projeto-seaview.html"><b>Seaview</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h3>
-          <p class="project-card-kind" data-en="Direct bookings">Reservas directas</p>
-        </div>
-        <div class="project-card-info">
-          <p class="project-card-text" data-en="A booking website in Portuguese and English and the front desk panel. Each night of each apartment can only be taken once, even when two people book at the same moment.">Site de reservas em português e inglês e o painel da recepção. Cada noite de cada apartamento só se ocupa uma vez, mesmo com duas pessoas a reservar ao mesmo tempo.</p>
-          <dl class="project-card-facts">
-            <div><dt data-en="Status">Estado</dt><dd data-en-rich="Live at [seaviewapart.com](https://seaviewapart.com)">Publicado em <a href="https://seaviewapart.com" target="_blank" rel="noopener">seaviewapart.com</a></dd></div>
-            <div><dt data-en="Automated tests">Testes automáticos</dt><dd>580+</dd></div>
-            <div><dt data-en="Security">Segurança</dt><dd data-en="18 attacks replayed as tests">18 ataques repetidos em testes</dd></div>
-          </dl>
-        </div>
-      </article>
-      <article class="project-card project-card-large" id="p-luxacess">
-        <div class="project-card-scenes">
-          <span class="project-card-scene project-card-computer" data-opening="media/luxacess/opening"><img src="media/luxacess/opening-end-m.webp" srcset="media/luxacess/opening-end-m.webp 1280w, media/luxacess/opening-end.webp 1920w" sizes="(max-width: 759px) 100vw, (max-width: 999px) 66vw, 64vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Luxacess Bedrooms num portátil, num quarto: as peças da loja" data-en-alt="Luxacess Bedrooms on a laptop in a bedroom: the pieces in the shop"></span>
-          <span class="project-card-scene project-card-phone"><img src="media/luxacess/phone-m.webp" srcset="media/luxacess/phone-m.webp 600w, media/luxacess/phone.webp 1200w" sizes="(max-width: 759px) 44vw, (max-width: 999px) 32vw, 30vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Luxacess Bedrooms no telemóvel: a página de uma cama" data-en-alt="Luxacess Bedrooms on a phone: the page of a bed"></span>
-        </div>
-        <div class="project-card-heading">
-          <h3 class="project-card-name"><a href="projeto-luxacess.html"><b>Luxacess Bedrooms</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h3>
-          <p class="project-card-kind" data-en="Online shop">Loja online</p>
-        </div>
-        <div class="project-card-info">
-          <p class="project-card-text" data-en="A bedroom and furniture shop in Portuguese and English. The website and the shop floor share the same stock, and the panel takes each order through to the invoice.">Loja de quartos e mobiliário em português e inglês. O site e o balcão usam o mesmo stock, e o painel leva cada pedido até à factura.</p>
-          <dl class="project-card-facts">
-            <div><dt data-en="Status">Estado</dt><dd data-en-rich="Finished, not yet open to the public">Terminada, por abrir ao público</dd></div>
-            <div><dt data-en="Automated tests">Testes automáticos</dt><dd>430+</dd></div>
-            <div><dt data-en="Security">Segurança</dt><dd data-en="41 threats studied">41 ameaças estudadas</dd></div>
-          </dl>
-        </div>
-      </article>
-      <article class="project-card project-card-small" id="p-nserp">
-        <div class="project-card-scenes">
-          <span class="project-card-scene project-card-computer" data-opening="media/nserp/opening"><img src="media/nserp/opening-end-m.webp" srcset="media/nserp/opening-end-m.webp 1280w, media/nserp/opening-end.webp 1920w" sizes="(max-width: 759px) 100vw, (max-width: 999px) 66vw, 34vw" width="1920" height="1080" loading="lazy" decoding="async" alt="nsERP num portátil, num armazém de aluguer para eventos: os resultados do ano" data-en-alt="nsERP on a laptop in an event-hire warehouse: the results of the year"></span>
-          <span class="project-card-scene project-card-phone"><img src="media/nserp/phone-m.webp" srcset="media/nserp/phone-m.webp 600w, media/nserp/phone.webp 1200w" sizes="(max-width: 759px) 44vw, (max-width: 999px) 32vw, 18vw" width="1200" height="1600" loading="lazy" decoding="async" alt="nsERP no telemóvel: os resultados do ano" data-en-alt="nsERP on a phone: the results of the year"></span>
+          <span class="project-card-scene project-card-computer" data-opening="media/nserp/opening"><img src="media/nserp/opening-end-m.webp" srcset="media/nserp/opening-end-m.webp 1280w, media/nserp/opening-end.webp 1920w" sizes="(max-width: 759px) 100vw, 66vw" width="1920" height="1080" loading="lazy" decoding="async" alt="nsERP num portátil, num armazém de aluguer para eventos: os resultados do ano" data-en-alt="nsERP on a laptop in an event-hire warehouse: the results of the year"></span>
+          <span class="project-card-scene project-card-phone"><img src="media/nserp/phone-m.webp" srcset="media/nserp/phone-m.webp 600w, media/nserp/phone.webp 1200w" sizes="(max-width: 759px) 44vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="nsERP no telemóvel: os resultados do ano" data-en-alt="nsERP on a phone: the results of the year"></span>
         </div>
         <div class="project-card-heading">
           <h3 class="project-card-name"><a href="projeto-nserp.html"><b>nsERP</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h3>
           <p class="project-card-kind" data-en="Business management">Gestão empresarial</p>
-          <p class="project-card-text" data-en="Sales, bookings, invoicing, stock and an online shop for Mozambican SMEs.">Vendas, reservas, facturação, stock e loja online para PME moçambicanas.</p>
-          <p class="project-card-note" data-en="My thesis project, piloted at LemServices. 370+ tests.">Projeto de monografia, testado na LemServices. 370+ testes.</p>
+        </div>
+        <div class="project-card-info">
+          <p class="project-card-text" data-en="Sales, bookings, invoices, purchasing, stock and an online shop in one system, already used by three companies, each with its own brand.">Vendas, reservas, facturas, compras, stock e loja online num só sistema, já usado por três empresas, cada uma com a sua marca.</p>
+          <dl class="project-card-facts">
+            <div><dt data-en="Built with">Feito com</dt><dd data-en="Laravel, React and TypeScript">Laravel, React e TypeScript</dd></div>
+            <div><dt data-en="Automated tests">Testes automáticos</dt><dd>370+</dd></div>
+            <div><dt data-en="Started as">Origem</dt><dd data-en="My thesis project">O meu projeto de monografia</dd></div>
+          </dl>
         </div>
       </article>
-      <article class="project-card project-card-small" id="p-edufuturo">
-        <div class="project-card-scenes">
-          <span class="project-card-scene project-card-computer" data-opening="media/edufuturo/opening"><img src="media/edufuturo/opening-end-m.webp" srcset="media/edufuturo/opening-end-m.webp 1280w, media/edufuturo/opening-end.webp 1920w" sizes="(max-width: 759px) 100vw, (max-width: 999px) 66vw, 34vw" width="1920" height="1080" loading="lazy" decoding="async" alt="EduFuturo num portátil, na secretária de um estudante à noite: a sala de aula" data-en-alt="EduFuturo on a laptop on a student’s desk at night: the classroom"></span>
-          <span class="project-card-scene project-card-phone"><img src="media/edufuturo/phone-m.webp" srcset="media/edufuturo/phone-m.webp 600w, media/edufuturo/phone.webp 1200w" sizes="(max-width: 759px) 44vw, (max-width: 999px) 32vw, 18vw" width="1200" height="1600" loading="lazy" decoding="async" alt="EduFuturo no telemóvel: uma aula em vídeo" data-en-alt="EduFuturo on a phone: a video lesson"></span>
+      <section class="project-group project-group-companies" aria-labelledby="group-companies">
+        <h3 class="project-group-title" id="group-companies" data-en="In use at three companies">Em uso em três empresas</h3>
+        <div class="project-group-cards">
+          <article class="project-card project-card-company" id="p-lemservices">
+            <span class="project-card-scene project-card-phone"><img src="media/lemservices/phone-m.webp" srcset="media/lemservices/phone-m.webp 600w, media/lemservices/phone.webp 1200w" sizes="(max-width: 759px) 44vw, 31vw" width="1200" height="1600" loading="lazy" decoding="async" alt="LemServices no telemóvel, num jardim preparado para um evento: a página inicial" data-en-alt="LemServices on a phone in a garden set up for an event: the home page"></span>
+            <div class="project-card-heading">
+              <h4 class="project-card-name"><a href="projeto-lemservices.html"><b>LemServices</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h4>
+              <p class="project-card-kind" data-en="Event hire">Aluguer para eventos</p>
+              <p class="project-card-text" data-en="Furniture and tents for events: a website with a catalogue, bookings by date and invoices.">Mobiliário e tendas para eventos: o site com catálogo, as reservas por data e as facturas.</p>
+              <p class="project-card-note" data-en-rich="The first company to use nsERP.">A primeira empresa a usar o nsERP.</p>
+            </div>
+          </article>
+          <article class="project-card project-card-company" id="p-seaview">
+            <span class="project-card-scene project-card-phone"><img src="media/seaview/phone-m.webp" srcset="media/seaview/phone-m.webp 600w, media/seaview/phone.webp 1200w" sizes="(max-width: 759px) 44vw, 31vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Seaview no telemóvel: a página inicial" data-en-alt="Seaview on a phone: the home page"></span>
+            <div class="project-card-heading">
+              <h4 class="project-card-name"><a href="projeto-seaview.html"><b>Seaview</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h4>
+              <p class="project-card-kind" data-en="Direct bookings">Reservas directas</p>
+              <p class="project-card-text" data-en="Direct bookings for sea-view apartments, in Portuguese and English, and the front desk panel.">Reservas directas de apartamentos com vista para o mar, em português e inglês, e o painel da recepção.</p>
+              <p class="project-card-note" data-en-rich="Live at [seaviewapart.com](https://seaviewapart.com).">Publicado em <a href="https://seaviewapart.com" target="_blank" rel="noopener">seaviewapart.com</a>.</p>
+            </div>
+          </article>
+          <article class="project-card project-card-company" id="p-luxacess">
+            <span class="project-card-scene project-card-phone"><img src="media/luxacess/phone-m.webp" srcset="media/luxacess/phone-m.webp 600w, media/luxacess/phone.webp 1200w" sizes="(max-width: 759px) 44vw, 31vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Luxacess Bedrooms no telemóvel: a página de uma cama" data-en-alt="Luxacess Bedrooms on a phone: the page of a bed"></span>
+            <div class="project-card-heading">
+              <h4 class="project-card-name"><a href="projeto-luxacess.html"><b>Luxacess Bedrooms</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h4>
+              <p class="project-card-kind" data-en="Online shop">Loja online</p>
+              <p class="project-card-text" data-en="An online shop for bedrooms and furniture, sharing its stock with the shop floor and taking each order to the invoice.">Loja online de quartos e mobiliário, com o mesmo stock do balcão e o pedido seguido até à factura.</p>
+              <p class="project-card-note" data-en-rich="Finished, not yet open to the public.">Terminada, por abrir ao público.</p>
+            </div>
+          </article>
         </div>
-        <div class="project-card-heading">
-          <h3 class="project-card-name"><a href="projeto-edufuturo.html"><b>EduFuturo</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h3>
-          <p class="project-card-kind" data-en="Online learning">Ensino online</p>
-          <p class="project-card-text" data-en="A course platform for Mozambique, built for low bandwidth.">Plataforma de cursos para Moçambique, pensada para pouca internet.</p>
-          <p class="project-card-note" data-en="In four languages, with Changana and Sena. 90+ tests.">Em quatro línguas, com changana e sena. 90+ testes.</p>
+      </section>
+      <section class="project-group project-group-others" aria-labelledby="group-others">
+        <h3 class="project-group-title" id="group-others" data-en="For education">Para o ensino</h3>
+        <div class="project-group-cards">
+          <article class="project-card project-card-small" id="p-edufuturo">
+            <div class="project-card-scenes">
+              <span class="project-card-scene project-card-computer" data-opening="media/edufuturo/opening"><img src="media/edufuturo/opening-end-m.webp" srcset="media/edufuturo/opening-end-m.webp 1280w, media/edufuturo/opening-end.webp 1920w" sizes="34vw" width="1920" height="1080" loading="lazy" decoding="async" alt="EduFuturo num portátil, na secretária de um estudante à noite: a sala de aula" data-en-alt="EduFuturo on a laptop on a student’s desk at night: the classroom"></span>
+              <span class="project-card-scene project-card-phone"><img src="media/edufuturo/phone-m.webp" srcset="media/edufuturo/phone-m.webp 600w, media/edufuturo/phone.webp 1200w" sizes="(max-width: 759px) 44vw, 16vw" width="1200" height="1600" loading="lazy" decoding="async" alt="EduFuturo no telemóvel: uma aula em vídeo" data-en-alt="EduFuturo on a phone: a video lesson"></span>
+            </div>
+            <div class="project-card-heading">
+              <h4 class="project-card-name"><a href="projeto-edufuturo.html"><b>EduFuturo</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h4>
+              <p class="project-card-kind" data-en="Online learning">Ensino online</p>
+              <p class="project-card-text" data-en="A course platform for Mozambique, built for low bandwidth.">Plataforma de cursos para Moçambique, pensada para pouca internet.</p>
+              <p class="project-card-note" data-en-rich="In four languages, with Changana and Sena. 90+ tests.">Em quatro línguas, com changana e sena. 90+ testes.</p>
+            </div>
+          </article>
+          <article class="project-card project-card-small" id="p-nsedu">
+            <div class="project-card-scenes">
+              <span class="project-card-scene project-card-computer" data-opening="media/nsedu/opening"><img src="media/nsedu/opening-end-m.webp" srcset="media/nsedu/opening-end-m.webp 1280w, media/nsedu/opening-end.webp 1920w" sizes="34vw" width="1920" height="1080" loading="lazy" decoding="async" alt="nsEDU num computador, numa secretaria académica: a pauta de uma disciplina" data-en-alt="nsEDU on a computer in a registry office: the grade sheet of a course"></span>
+              <span class="project-card-scene project-card-phone"><img src="media/nsedu/phone-m.webp" srcset="media/nsedu/phone-m.webp 600w, media/nsedu/phone.webp 1200w" sizes="(max-width: 759px) 44vw, 16vw" width="1200" height="1600" loading="lazy" decoding="async" alt="nsEDU no telemóvel: o portal do estudante" data-en-alt="nsEDU on a phone: the student portal"></span>
+            </div>
+            <div class="project-card-heading">
+              <h4 class="project-card-name"><a href="projeto-nsedu.html"><b>nsEDU</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h4>
+              <p class="project-card-kind" data-en="Academic management">Gestão académica</p>
+              <p class="project-card-text" data-en="Enrolment, grades, fees and the student portal, for universities and schools.">Matrículas, notas e pautas, propinas e o portal do estudante, para faculdades e escolas.</p>
+              <p class="project-card-note" data-en-rich="In development. 85+ tests.">Em desenvolvimento. 85+ testes.</p>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="project-card project-card-small" id="p-nsedu">
-        <div class="project-card-scenes">
-          <span class="project-card-scene project-card-computer" data-opening="media/nsedu/opening"><img src="media/nsedu/opening-end-m.webp" srcset="media/nsedu/opening-end-m.webp 1280w, media/nsedu/opening-end.webp 1920w" sizes="(max-width: 759px) 100vw, (max-width: 999px) 66vw, 34vw" width="1920" height="1080" loading="lazy" decoding="async" alt="nsEDU num computador, numa secretaria académica: a pauta de uma disciplina" data-en-alt="nsEDU on a computer in a registry office: the grade sheet of a course"></span>
-          <span class="project-card-scene project-card-phone"><img src="media/nsedu/phone-m.webp" srcset="media/nsedu/phone-m.webp 600w, media/nsedu/phone.webp 1200w" sizes="(max-width: 759px) 44vw, (max-width: 999px) 32vw, 18vw" width="1200" height="1600" loading="lazy" decoding="async" alt="nsEDU no telemóvel: o portal do estudante" data-en-alt="nsEDU on a phone: the student portal"></span>
-        </div>
-        <div class="project-card-heading">
-          <h3 class="project-card-name"><a href="projeto-nsedu.html"><b>nsEDU</b><svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></h3>
-          <p class="project-card-kind" data-en="Academic management">Gestão académica</p>
-          <p class="project-card-text" data-en="Enrolment, grades, fees and the student portal, for universities and schools.">Matrículas, notas e pautas, propinas e o portal do estudante, para faculdades e escolas.</p>
-          <p class="project-card-note" data-en="In development. 85+ tests.">Em desenvolvimento. 85+ testes.</p>
-        </div>
-      </article>
+      </section>
     </div>
     <p class="project-list-note" data-en="The screens are the real systems. The settings are illustrative.">Os ecrãs são os sistemas verdadeiros. Os cenários são ilustrativos.</p>
   </div>
@@ -372,10 +385,11 @@
     <nav aria-label="Projetos" data-en-label="Projects">
       <p class="footer-heading" data-en="Projects">Projetos</p>
       <a href="projeto-nserp.html">nsERP</a>
+      <a href="projeto-lemservices.html">LemServices</a>
       <a href="projeto-seaview.html">Seaview</a>
+      <a href="projeto-luxacess.html">Luxacess Bedrooms</a>
       <a href="projeto-edufuturo.html">EduFuturo</a>
       <a href="projeto-nsedu.html">nsEDU</a>
-      <a href="projeto-luxacess.html">Luxacess Bedrooms</a>
     </nav>
     <div class="footer-links">
       <p class="footer-heading" data-en="Links">Ligações</p>
@@ -409,27 +423,27 @@
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="index.html#projetos">
       <span class="palette-icon"><svg class="icon icon-grid" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-grid"/></svg></span>
-      <span class="palette-label" data-en="Go to Projects">Ir para Projetos</span>
+      <span class="palette-label" data-en="Projects">Projetos</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="servicos.html">
       <span class="palette-icon"><svg class="icon icon-briefcase" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-briefcase"/></svg></span>
-      <span class="palette-label" data-en="Go to Services">Ir para Serviços</span>
+      <span class="palette-label" data-en="Services">Serviços</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="percurso.html#stack">
       <span class="palette-icon"><svg class="icon icon-layers" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layers"/></svg></span>
-      <span class="palette-label" data-en="Go to Stack">Ir para Stack</span>
+      <span class="palette-label">Stack</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="percurso.html">
       <span class="palette-icon"><svg class="icon icon-route" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-route"/></svg></span>
-      <span class="palette-label" data-en="Go to Journey">Ir para Percurso</span>
+      <span class="palette-label" data-en="Journey">Percurso</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="contacto.html">
       <span class="palette-icon"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-mail"/></svg></span>
-      <span class="palette-label" data-en="Go to Contact">Ir para Contacto</span>
+      <span class="palette-label" data-en="Contact">Contacto</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-group" role="presentation" data-en="Projects">Projetos</li>
@@ -438,24 +452,29 @@
       <span class="palette-label">nsERP</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
-    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-seaview.html">
+    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-lemservices.html">
       <span class="palette-icon palette-number">02</span>
+      <span class="palette-label">LemServices</span>
+      <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
+    </li>
+    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-seaview.html">
+      <span class="palette-icon palette-number">03</span>
       <span class="palette-label">Seaview</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
+    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-luxacess.html">
+      <span class="palette-icon palette-number">04</span>
+      <span class="palette-label">Luxacess Bedrooms</span>
+      <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
+    </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="projeto-edufuturo.html">
-      <span class="palette-icon palette-number">03</span>
+      <span class="palette-icon palette-number">05</span>
       <span class="palette-label">EduFuturo</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="projeto-nsedu.html">
-      <span class="palette-icon palette-number">04</span>
+      <span class="palette-icon palette-number">06</span>
       <span class="palette-label">nsEDU</span>
-      <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
-    </li>
-    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-luxacess.html">
-      <span class="palette-icon palette-number">05</span>
-      <span class="palette-label">Luxacess Bedrooms</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="projeto-nserp.html#video">
@@ -463,9 +482,19 @@
       <span class="palette-label" data-en="Watch nsERP video">Ver vídeo do nsERP</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
+    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-lemservices.html#video">
+      <span class="palette-icon"><svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg></span>
+      <span class="palette-label" data-en="Watch LemServices video">Ver vídeo da LemServices</span>
+      <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
+    </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="projeto-seaview.html#video">
       <span class="palette-icon"><svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg></span>
       <span class="palette-label" data-en="Watch Seaview video">Ver vídeo do Seaview</span>
+      <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
+    </li>
+    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-luxacess.html#video">
+      <span class="palette-icon"><svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg></span>
+      <span class="palette-label" data-en="Watch Luxacess Bedrooms video">Ver vídeo da Luxacess Bedrooms</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-command" role="option" aria-selected="false" data-go="projeto-edufuturo.html#video">
@@ -476,11 +505,6 @@
     <li class="palette-command" role="option" aria-selected="false" data-go="projeto-nsedu.html#video">
       <span class="palette-icon"><svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg></span>
       <span class="palette-label" data-en="Watch nsEDU video">Ver vídeo do nsEDU</span>
-      <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
-    </li>
-    <li class="palette-command" role="option" aria-selected="false" data-go="projeto-luxacess.html#video">
-      <span class="palette-icon"><svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg></span>
-      <span class="palette-label" data-en="Watch Luxacess Bedrooms video">Ver vídeo da Luxacess Bedrooms</span>
       <kbd class="palette-enter"><svg class="icon icon-enter" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg></kbd>
     </li>
     <li class="palette-group" role="presentation" data-en="Contact">Contacto</li>
@@ -546,7 +570,7 @@
 <script defer src="assets/vendor/gsap.min.js?v=f1a5c760"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js?v=f1a5c760"></script>
 <script defer src="assets/vendor/lenis.min.js?v=f1a5c760"></script>
-<script defer src="assets/site.js?v=800dc9de"></script>
+<script defer src="assets/site.js?v=9a28c298"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

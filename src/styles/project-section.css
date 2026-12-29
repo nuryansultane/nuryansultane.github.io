@@ -1,0 +1,26 @@
+/* the head of each part of a project page that comes after the tour */
+.project-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.project-section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.project-section-head p {
+  max-width: 56ch;
+}
+@media (min-width: 1000px) {
+  .project-section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 56px;
+    align-items: end;
+  }
+}

@@ -24,7 +24,7 @@ export const services = {
       },
       subject: 'sistema',
       photo: { project: 'nserp' },
-      projects: ['nserp', 'nsedu'],
+      projects: ['nserp', 'lemservices', 'nsedu'],
     },
     {
       name: { pt: 'Aplicações web', en: 'Web applications' },
@@ -53,7 +53,7 @@ export const services = {
         en: 'M‑Pesa payments, exports and connections to other systems.',
       },
       subject: 'integracao',
-      photo: { project: 'nserp', image: { file: 'media/nserp/receipt.webp', width: 544, height: 340 } },
+      photo: { project: 'nserp', image: { file: 'media/nserp/receipt.webp', width: 544, height: 335 } },
       projects: ['nserp'],
     },
   ],

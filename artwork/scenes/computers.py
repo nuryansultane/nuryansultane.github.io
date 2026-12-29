@@ -106,7 +106,7 @@ class Opening:
         self.first = self.scene.filling(WIDTH, HEIGHT)
 
     def corners(self, time: float) -> Corners:
-        x, y, width = self.scene.scene.film[0]
+        x, y, width = self.scene.scene.film_ends
         zoom = 1 + 0.045 * max(0, DURATION - time) / DURATION  # it is still moving a little at the end
         last = self.scene.seen_from(Camera(x, y, width / zoom), WIDTH, HEIGHT)
         ratio = distance(last[0], last[1]) / distance(self.first[0], self.first[1])

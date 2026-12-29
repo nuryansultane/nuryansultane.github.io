@@ -112,7 +112,7 @@ describe('os vídeos', needsBrowser, () => {
     const page = await site.open(t, `${addressOf(projects[0])}#video`, COMPUTER);
     await page.locator('#video-viewer').waitFor();
     await page.click('#video-close');
-    assert.equal(new URL(page.url()).hash, '');
+    await page.waitForFunction(() => location.hash === '');
   });
 });
 

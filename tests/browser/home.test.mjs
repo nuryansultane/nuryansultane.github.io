@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
+import { home } from '../../src/content/home.mjs';
 import { projects } from '../../src/content/projects/index.mjs';
 import {
   COMPUTER,
@@ -39,7 +40,7 @@ const stateOf = (page, id) =>
   }, id);
 
 describe('as aberturas dos projetos', needsBrowser, () => {
-  const first = projects.find(({ card }) => card.size === 'large');
+  const { first } = home.projects;
 
   test('nada se descarrega antes de alguém descer, e passam uma vez, sem som, quando se vêem', async (t) => {
     const { page, films } = await openListening(t, COMPUTER);
@@ -47,24 +48,21 @@ describe('as aberturas dos projetos', needsBrowser, () => {
     assert.deepEqual(films, []);
     await page.evaluate(() => scrollTo({ top: 120, behavior: 'instant' }));
     // Ready before anyone sees its place: only then does it play.
-    await page.locator(`#p-${first.id} .project-card-computer.is-ready`).waitFor();
-    assert.ok(films.includes(`/media/${first.id}/opening.mp4`), films.join(', '));
-    await scrollTo(page, `#p-${first.id}`);
-    await page.waitForFunction((id) => document.querySelector(`#p-${id} video`)?.currentTime > 0.3, first.id);
-    assert.ok((await stateOf(page, first.id)).muted);
-    await page.waitForFunction((id) => document.querySelector(`#p-${id} video`)?.ended ?? true, first.id);
+    await page.locator(`#p-${first} .project-card-computer.is-ready`).waitFor();
+    assert.ok(films.includes(`/media/${first}/opening.mp4`), films.join(', '));
+    await scrollTo(page, `#p-${first}`);
+    await page.waitForFunction((id) => document.querySelector(`#p-${id} video`)?.currentTime > 0.3, first);
+    assert.ok((await stateOf(page, first)).muted);
+    await page.waitForFunction((id) => document.querySelector(`#p-${id} video`)?.ended ?? true, first);
     assert.deepEqual(page.problems, []);
   });
 
-  test('no telemóvel só os vídeos pequenos dos projetos grandes', async (t) => {
+  test('no telemóvel só o do primeiro, e o ficheiro pequeno', async (t) => {
     const { page, films } = await openListening(t, PHONE);
     await opened(page);
     await readThrough(page);
-    const large = projects
-      .filter(({ card }) => card.size === 'large')
-      .map(({ id }) => `/media/${id}/opening-m.mp4`);
-    await until(() => new Set(films).size >= large.length);
-    assert.deepEqual([...new Set(films)].sort(), large.sort());
+    await until(() => films.length > 0);
+    assert.deepEqual([...new Set(films)], [`/media/${first}/opening-m.mp4`]);
   });
 
   test('com menos movimento, ou a poupar dados, fica só a imagem', async (t) => {
@@ -88,9 +86,9 @@ describe('as aberturas dos projetos', needsBrowser, () => {
     });
     await page.goto(site.address('index.html'));
     await opened(page);
-    await scrollTo(page, `#p-${first.id}`);
+    await scrollTo(page, `#p-${first}`);
     await page.waitForTimeout(3600);
-    assert.equal(await stateOf(page, first.id), null);
+    assert.equal(await stateOf(page, first), null);
   });
 });
 
@@ -98,18 +96,61 @@ describe('a página inicial', needsBrowser, () => {
   test('sem scripts tem tudo: os projetos, as imagens e as ligações', async (t) => {
     const page = await site.open(t, 'index.html', { ...COMPUTER, javaScriptEnabled: false });
     for (const { id } of projects) {
-      assert.ok(await page.locator(`#p-${id} h3 a`).isVisible(), id);
-      assert.ok(await page.locator(`#p-${id} .project-card-computer img`).isVisible(), id);
+      assert.ok(await page.locator(`#p-${id} .project-card-name a`).isVisible(), id);
+      assert.ok(await page.locator(`#p-${id} .project-card-phone img`).isVisible(), id);
     }
   });
 
-  test('a imagem de um projeto também o abre', async (t) => {
+  test('os projetos estão pela ordem dos menus, e as empresas são as que usam o nsERP', () => {
+    const { first, companies, others } = home.projects;
+    assert.deepEqual(
+      [first, ...companies.projects, ...others.projects],
+      projects.map(({ id }) => id),
+    );
+    const { list } = projects.find(({ id }) => id === first).companies;
+    assert.deepEqual(
+      list.map(({ project }) => project),
+      companies.projects,
+    );
+  });
+
+  for (const [name, device] of Object.entries({ computador: COMPUTER, telemóvel: PHONE })) {
+    test(`${name}: a imagem de um projeto também o abre, até à borda`, async (t) => {
+      const page = await site.open(t, 'index.html', { ...device, reducedMotion: 'reduce' });
+      const elsewhere = await page.evaluate(() =>
+        [...document.querySelectorAll('.project-card-scene')]
+          .filter((scene) => scene.checkVisibility())
+          .flatMap((scene) => {
+            scene.scrollIntoView({ behavior: 'instant', block: 'center' });
+            const { left, right, top, bottom } = scene.getBoundingClientRect();
+            const middle = (top + bottom) / 2;
+            const link = scene.closest('.project-card').querySelector('.project-card-name a');
+            return [left + 2, (left + right) / 2, right - 2]
+              .filter((x) => document.elementFromPoint(x, middle) !== link)
+              .map((x) => `${link.textContent.trim()}: ${Math.round(x)}`);
+          }),
+      );
+      assert.deepEqual(elsewhere, []);
+      const scene = `#p-${projects[0].id} .project-card-scene`;
+      await scrollTo(page, scene, 'center');
+      const { x, y, height } = await page.locator(scene).first().boundingBox();
+      await page.mouse.click(x + 2, y + height / 2);
+      await page.waitForURL(`**/projeto-${projects[0].id}.html`);
+    });
+  }
+
+  test('uma ligação dentro de um cartão leva à sua morada, e não ao projeto', async (t) => {
     const page = await site.open(t, 'index.html', { ...COMPUTER, reducedMotion: 'reduce' });
-    const [{ id }] = projects;
-    await scrollTo(page, `#p-${id}`);
-    const { x, y } = await page.locator(`#p-${id} .project-card-computer`).boundingBox();
-    await page.mouse.click(x + 60, y + 60);
-    await page.waitForURL(`**/projeto-${id}.html`);
+    const links = page.locator('.project-card-note a');
+    assert.ok((await links.count()) > 0);
+    for (const link of await links.all()) {
+      await link.scrollIntoViewIfNeeded();
+      const onTop = await link.evaluate((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return document.elementFromPoint(x + width / 2, y + height / 2) === element;
+      });
+      assert.ok(onTop, await link.getAttribute('href'));
+    }
   });
 
   test('com menos movimento a página aparece logo, inteira', async (t) => {

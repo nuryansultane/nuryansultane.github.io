@@ -14,7 +14,6 @@ export const nsedu = {
 
   /** Its place on the home page. */
   card: {
-    size: 'small',
     text: {
       pt: 'Matrículas, notas e pautas, propinas e o portal do estudante, para faculdades e escolas.',
       en: 'Enrolment, grades, fees and the student portal, for universities and schools.',

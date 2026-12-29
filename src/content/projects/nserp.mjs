@@ -4,25 +4,31 @@ export const nserp = {
   name: 'nsERP',
   kind: { pt: 'Gestão empresarial', en: 'Business management' },
   description:
-    'nsERP: sistema de gestão (ERP) para pequenas e médias empresas moçambicanas, com vendas, reservas, facturação, stock, pagamentos M-Pesa e loja online.',
+    'nsERP: sistema de gestão (ERP) em uso em três empresas moçambicanas, com vendas, reservas, facturação, stock, pagamentos M-Pesa e loja online.',
   /** The picture of a shared link (npm run share-images). */
   share: {
     alt: 'nsERP, sistema de gestão empresarial, por Nuryan Sultane',
-    text: 'Vendas, reservas, facturação, stock e loja online',
-    screen: 'media/nserp/screen-website.webp',
+    text: 'Um sistema de gestão, em uso em três empresas',
+    screen: 'media/nserp/screen-overview.webp',
   },
 
   /** Its place on the home page. */
   card: {
-    size: 'small',
     text: {
-      pt: 'Vendas, reservas, facturação, stock e loja online para PME moçambicanas.',
-      en: 'Sales, bookings, invoicing, stock and an online shop for Mozambican SMEs.',
+      pt: 'Vendas, reservas, facturas, compras, stock e loja online num só sistema, já usado por três empresas, cada uma com a sua marca.',
+      en: 'Sales, bookings, invoices, purchasing, stock and an online shop in one system, already used by three companies, each with its own brand.',
     },
-    note: {
-      pt: 'Projeto de monografia, testado na LemServices. 370+ testes.',
-      en: 'My thesis project, piloted at LemServices. 370+ tests.',
-    },
+    facts: [
+      {
+        name: { pt: 'Feito com', en: 'Built with' },
+        value: { pt: 'Laravel, React e TypeScript', en: 'Laravel, React and TypeScript' },
+      },
+      { name: { pt: 'Testes automáticos', en: 'Automated tests' }, value: '370+' },
+      {
+        name: { pt: 'Origem', en: 'Started as' },
+        value: { pt: 'O meu projeto de monografia', en: 'My thesis project' },
+      },
+    ],
     sceneAlt: {
       pt: 'nsERP num portátil, num armazém de aluguer para eventos: os resultados do ano',
       en: 'nsERP on a laptop in an event-hire warehouse: the results of the year',
@@ -34,12 +40,12 @@ export const nserp = {
     en: 'A management system (ERP) for small and medium Mozambican businesses. It brings together what used to live in spreadsheets and notebooks: sales, bookings, invoicing, purchasing and stock.',
   },
   role: {
-    pt: '**Projeto de monografia**, testado na **LemServices** (empresa-piloto). Fiz tudo: análise, base de dados, API, interface e testes.',
-    en: '**My thesis project**, piloted at **LemServices**. I did everything: analysis, database, API, interface and tests.',
+    pt: '**Em uso em três empresas:** [LemServices](projeto-lemservices.html), [Seaview](projeto-seaview.html) e [Luxacess Bedrooms](projeto-luxacess.html). Nasceu como projeto de monografia e fiz tudo: análise, base de dados, API, interface e testes.',
+    en: '**In use at three companies:** [LemServices](projeto-lemservices.html), [Seaview](projeto-seaview.html) and [Luxacess Bedrooms](projeto-luxacess.html). It began as my thesis project and I did everything: analysis, database, API, interface and tests.',
   },
   stack: ['Laravel 12', 'React 19 + TypeScript', 'Inertia · shadcn/ui', 'MariaDB', 'M‑Pesa'],
   numbers: [
-    { value: '55', label: { pt: 'tabelas na base de dados', en: 'database tables' } },
+    { value: '3', label: { pt: 'empresas que o usam', en: 'companies using it' } },
     { value: '102', label: { pt: 'ecrãs', en: 'screens' } },
     { value: '370+', label: { pt: 'testes automáticos', en: 'automated tests' } },
   ],
@@ -62,22 +68,6 @@ export const nserp = {
   wideScreens: true,
   steps: [
     {
-      image: 'media/nserp/screen-website',
-      name: { pt: 'Site da empresa', en: 'Company website' },
-      text: {
-        pt: 'O site público da empresa, com o nome, o logótipo e as cores escolhidos na administração: sete modelos de página inicial, modo claro e escuro e versão em inglês.',
-        en: 'The company’s public website, with the name, logo and colours chosen in the admin area: seven home page designs, light and dark mode and an English version.',
-      },
-    },
-    {
-      image: 'media/nserp/screen-catalogue',
-      name: { pt: 'Catálogo com preços', en: 'Catalogue with prices' },
-      text: {
-        pt: 'Os clientes escolhem as peças no catálogo do site, ligado ao inventário, e pedem orçamento.',
-        en: 'Customers pick items from the website catalogue, linked to the inventory, and ask for a quote.',
-      },
-    },
-    {
       image: 'media/nserp/screen-overview',
       name: { pt: 'Visão geral', en: 'Overview' },
       text: {
@@ -86,19 +76,19 @@ export const nserp = {
       },
     },
     {
-      image: 'media/nserp/screen-products',
-      name: { pt: 'Produtos e stock', en: 'Products and stock' },
+      image: 'media/nserp/screen-sale',
+      name: { pt: 'Vendas', en: 'Sales' },
       text: {
-        pt: 'Produtos com preços de venda e de aluguer, as fotos e as quantidades em armazém.',
-        en: 'Products with sale and rental prices, photos and the quantities in the warehouse.',
+        pt: 'Do pedido à entrega e à factura. Cada venda guarda as linhas com IVA, as datas, as notas e o histórico.',
+        en: 'From the order to the delivery and the invoice. Each sale keeps its lines with VAT, its dates, notes and history.',
       },
     },
     {
-      image: 'media/nserp/screen-quote',
-      name: { pt: 'Reservas e orçamentos', en: 'Bookings and quotes' },
+      image: 'media/nserp/screen-invoices',
+      name: { pt: 'Facturas a clientes', en: 'Customer invoices' },
       text: {
-        pt: 'O sistema calcula IVA, dias e totais à medida que as linhas são adicionadas.',
-        en: 'The system calculates VAT, days and totals as lines are added.',
+        pt: 'O vencimento e o estado de cada factura, com filtros e exportação para Excel.',
+        en: 'The due date and status of every invoice, with filters and an Excel export.',
       },
     },
     {
@@ -110,6 +100,14 @@ export const nserp = {
       },
     },
     {
+      image: 'media/nserp/screen-stock',
+      name: { pt: 'Produtos e stock', en: 'Products and stock' },
+      text: {
+        pt: 'Produtos, serviços e matérias-primas, com o preço de venda, a categoria e a quantidade em armazém.',
+        en: 'Products, services and raw materials, with the sale price, the category and the quantity in the warehouse.',
+      },
+    },
+    {
       image: 'media/nserp/screen-results',
       name: { pt: 'Resultados do ano', en: 'Yearly results' },
       text: {
@@ -117,18 +115,51 @@ export const nserp = {
         en: 'Income, expenses and what is still owed, month by month.',
       },
     },
-  ],
-  videos: [
-    { file: 'media/nserp/demo', label: { pt: 'Vídeo · 39 s', en: 'Video · 39 s' } },
     {
-      file: 'media/nserp/phone-demo',
-      onPhone: true,
-      label: { pt: 'Telemóvel · 20 s', en: 'Phone · 20 s' },
+      image: 'media/nserp/screen-company',
+      name: { pt: 'A marca de cada empresa', en: 'Each company’s brand' },
+      text: {
+        pt: 'O nome, o logótipo e os dados mudam-se aqui e passam para os documentos, o site e o menu do sistema.',
+        en: 'The name, the logo and the details are changed here and carry over to the documents, the website and the menu.',
+      },
     },
   ],
+  videos: [{ file: 'media/nserp/demo', label: { pt: 'Vídeo · 28 s', en: 'Video · 28 s' } }],
   watch: { pt: 'Ver vídeo do nsERP', en: 'Watch nsERP video' },
   /** The first screen is written in these characters before it shows. */
   code: 'const factura = await Facturacao.emitir({ cliente, linhas, iva: 0.16 }); Stock.saida(peca, 2); Mpesa.receber(factura.total); reserva.confirmar(); ',
+
+  /** Who uses it, and for what. */
+  companies: {
+    title: { pt: 'Em uso em três empresas', en: 'In use at three companies' },
+    text: {
+      pt: 'Cada empresa tem a sua instalação, com a sua marca e só os módulos de que precisa.',
+      en: 'Each company has its own installation, with its own brand and only the modules it needs.',
+    },
+    list: [
+      {
+        project: 'lemservices',
+        text: {
+          pt: 'Reservas por data, entregas e recolhas, material em armazém e facturas. Foi a primeira a usá-lo.',
+          en: 'Bookings by date, deliveries and returns, warehouse equipment and invoices. It was the first to use it.',
+        },
+      },
+      {
+        project: 'seaview',
+        text: {
+          pt: 'O painel da recepção: o calendário de ocupação, os preços por época, os pagamentos e o check-in.',
+          en: 'The front desk panel: the occupancy calendar, seasonal prices, payments and check-in.',
+        },
+      },
+      {
+        project: 'luxacess',
+        text: {
+          pt: 'Os pedidos da loja online, o stock partilhado com o balcão, as facturas e os recibos.',
+          en: 'Orders from the online shop, stock shared with the shop floor, invoices and receipts.',
+        },
+      },
+    ],
+  },
 
   phone: {
     text: {

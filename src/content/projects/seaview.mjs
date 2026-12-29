@@ -14,20 +14,13 @@ export const seaview = {
 
   /** Its place on the home page. */
   card: {
-    size: 'large',
     text: {
-      pt: 'Site de reservas em português e inglês e o painel da recepção. Cada noite de cada apartamento só se ocupa uma vez, mesmo com duas pessoas a reservar ao mesmo tempo.',
-      en: 'A booking website in Portuguese and English and the front desk panel. Each night of each apartment can only be taken once, even when two people book at the same moment.',
+      pt: 'Reservas directas de apartamentos com vista para o mar, em português e inglês, e o painel da recepção.',
+      en: 'Direct bookings for sea-view apartments, in Portuguese and English, and the front desk panel.',
     },
-    status: {
-      pt: 'Publicado em [seaviewapart.com](https://seaviewapart.com)',
-      en: 'Live at [seaviewapart.com](https://seaviewapart.com)',
-    },
-    tests: '580+',
-    security: { pt: '18 ataques repetidos em testes', en: '18 attacks replayed as tests' },
-    sceneAlt: {
-      pt: 'Seaview num portátil, numa varanda sobre o mar: a página inicial',
-      en: 'Seaview on a laptop on a balcony over the sea: the home page',
+    note: {
+      pt: 'Publicado em [seaviewapart.com](https://seaviewapart.com).',
+      en: 'Live at [seaviewapart.com](https://seaviewapart.com).',
     },
   },
 
@@ -36,8 +29,8 @@ export const seaview = {
     en: 'A direct-booking website and management panel for serviced apartments in Mozambique. Guests choose their dates, see the price of each night and request the booking; the front desk confirms it, takes payment and checks guests in from the panel.',
   },
   role: {
-    pt: '**Projeto para um cliente**, publicado em [seaviewapart.com](https://seaviewapart.com). Fiz tudo: análise, base de dados, motor de preços, interface, testes, segurança e publicação.',
-    en: '**Client project**, live at [seaviewapart.com](https://seaviewapart.com). I did everything: analysis, database, pricing engine, interface, tests, security and deployment.',
+    pt: '**Projeto para um cliente**, publicado em [seaviewapart.com](https://seaviewapart.com). Fiz tudo, da base de dados à publicação; o painel é uma versão do meu [nsERP](projeto-nserp.html).',
+    en: '**Client project**, live at [seaviewapart.com](https://seaviewapart.com). I built all of it, from the database to the deployment; the panel is a version of my [nsERP](projeto-nserp.html).',
   },
   stack: [
     'Laravel 12',

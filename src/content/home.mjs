@@ -4,7 +4,7 @@ import { contacts } from './contacts.mjs';
 export const home = {
   title: { pt: 'Nuryan Sultane · Programador Full-stack', en: 'Nuryan Sultane · Full-stack Developer' },
   shareDescription:
-    'Sistemas de gestão e aplicações web com Laravel, React e TypeScript. Projetos: nsERP, Seaview, EduFuturo Digital e nsEDU.',
+    'Sistemas de gestão e aplicações web com Laravel, React e TypeScript. Projetos: o nsERP, em uso em três empresas, o EduFuturo Digital e o nsEDU.',
   skip: { pt: 'Saltar para os projetos', en: 'Skip to projects' },
   loader: { pt: 'Portfólio · 2026', en: 'Portfolio · 2026' },
 
@@ -33,7 +33,7 @@ export const home = {
     after: { pt: 'para empresas e escolas.', en: 'for companies and schools.' },
     seeProjects: { pt: 'Ver projetos', en: 'See projects' },
     facts: [
-      { pt: '**4** sistemas completos', en: '**4** complete systems' },
+      { pt: '**3** empresas usam o nsERP', en: '**3** companies use nsERP' },
       { pt: '**1300+** testes automáticos', en: '**1300+** automated tests' },
       { pt: '**4.º ano** de Informática', en: '**4th year** of Computer Science' },
     ],
@@ -62,17 +62,22 @@ export const home = {
   projects: {
     title: { pt: 'Projetos', en: 'Projects' },
     summary: {
-      pt: 'Cinco sistemas, dois deles feitos para clientes.',
-      en: 'Five systems, two of them built for clients.',
+      pt: 'Um sistema de gestão, as empresas que o usam e dois sistemas para o ensino.',
+      en: 'A management system, the companies that use it and two systems for education.',
     },
     note: {
       pt: 'Os ecrãs são os sistemas verdadeiros. Os cenários são ilustrativos.',
       en: 'The screens are the real systems. The settings are illustrative.',
     },
-    facts: {
-      status: { pt: 'Estado', en: 'Status' },
-      tests: { pt: 'Testes automáticos', en: 'Automated tests' },
-      security: { pt: 'Segurança', en: 'Security' },
+    /** The big one first, then who uses it, and then the others. */
+    first: 'nserp',
+    companies: {
+      title: { pt: 'Em uso em três empresas', en: 'In use at three companies' },
+      projects: ['lemservices', 'seaview', 'luxacess'],
+    },
+    others: {
+      title: { pt: 'Para o ensino', en: 'For education' },
+      projects: ['edufuturo', 'nsedu'],
     },
   },
 

@@ -43,6 +43,14 @@ const shareCard = ({
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${site.address}${image.file}">`;
 
+/**
+ * From one page to the next, a fade (motion.css says how long). The browser needs to know of it before the style arrives: on a
+ * first visit it would sometimes give the fade up, with an error in the console.
+ */
+const pageFade = trusted(
+  '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }',
+);
+
 export const pageAddress = (file) => site.address + (file === 'index.html' ? '' : file);
 
 /**
@@ -65,6 +73,7 @@ ${shareCard({ ...page, address: pageAddress(page.file) })}
 ${page.preload}
 ${page.file === 'index.html' && structuredData(person)}
 <script>${trusted(assets.head)}</script>
+<style>${pageFade}</style>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=${assets.version}">`;

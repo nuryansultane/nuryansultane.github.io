@@ -193,6 +193,9 @@
   .palette-command {
     padding-block: 13px;
   }
+  .palette-command[aria-selected='true'] .palette-enter {
+    display: none;
+  }
   .palette-foot {
     display: none;
   }

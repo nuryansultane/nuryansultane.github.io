@@ -25,7 +25,7 @@ export const career = {
     {
       value: 1300,
       suffix: '+',
-      label: { pt: 'testes automáticos nos cinco projetos', en: 'automated tests across the five projects' },
+      label: { pt: 'testes automáticos em todos os projetos', en: 'automated tests across all projects' },
     },
     { value: 241, label: { pt: 'ecrãs desenhados e programados', en: 'screens designed and coded' } },
     {
@@ -51,6 +51,15 @@ export const career = {
       },
       {
         when: '2026',
+        name: 'nsERP',
+        text: {
+          pt: 'O sistema de gestão que concebi e desenvolvi de ponta a ponta como projeto de monografia. Está em uso em três empresas: a LemServices, o Luxacess Seaview Apartments e a Luxacess Bedrooms.',
+          en: 'The management system I designed and built end to end as my thesis project. It is in use at three companies: LemServices, Luxacess Seaview Apartments and Luxacess Bedrooms.',
+        },
+        projects: ['nserp'],
+      },
+      {
+        when: '2026',
         name: 'Luxacess Seaview Apartments',
         text: {
           pt: 'O site de reservas directas de um cliente, em português e inglês, e o painel que o gere. Publicado em seaviewapart.com.',
@@ -69,20 +78,21 @@ export const career = {
       },
       {
         when: '2026',
-        name: { pt: 'nsERP e EduFuturo Digital', en: 'nsERP and EduFuturo Digital' },
+        name: { pt: 'EduFuturo Digital e nsEDU', en: 'EduFuturo Digital and nsEDU' },
         text: {
-          pt: 'Concebi e desenvolvi os dois sistemas de ponta a ponta com Laravel, React e TypeScript. O nsERP é o meu projeto de monografia, testado na LemServices.',
-          en: 'I designed and built both systems end to end with Laravel, React and TypeScript. nsERP is my thesis project, piloted at LemServices.',
+          pt: 'Dois sistemas para o ensino: uma plataforma de cursos online em quatro línguas e a gestão académica de faculdades e escolas, ainda em desenvolvimento.',
+          en: 'Two systems for education: an online course platform in four languages, and academic management for universities and schools, still in development.',
         },
-        projects: ['nserp', 'edufuturo'],
+        projects: ['edufuturo', 'nsedu'],
       },
       {
         when: 'LemServices',
         name: { pt: 'Assistente de gestor e decorador', en: 'Assistant to the manager and decorator' },
         text: {
-          pt: 'Apoio à gestão do dia a dia e decoração de espaços e eventos. É a empresa onde o nsERP foi testado em contexto real.',
-          en: 'Supported day-to-day management and decorated venues and events. It is the company where nsERP was piloted in real conditions.',
+          pt: 'Apoio à gestão do dia a dia e decoração de espaços e eventos. Foi a primeira empresa a usar o nsERP.',
+          en: 'Supported day-to-day management and decorated venues and events. It was the first company to use nsERP.',
         },
+        projects: ['lemservices'],
         onHome: true,
       },
     ],

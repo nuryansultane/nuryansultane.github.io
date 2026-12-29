@@ -15,7 +15,6 @@ export const edufuturo = {
 
   /** Its place on the home page. */
   card: {
-    size: 'small',
     text: {
       pt: 'Plataforma de cursos para Moçambique, pensada para pouca internet.',
       en: 'A course platform for Mozambique, built for low bandwidth.',

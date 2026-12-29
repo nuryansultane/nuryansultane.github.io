@@ -33,10 +33,12 @@ def corners(picture: str) -> None:
     print(picture, found.round(1).tolist(), drawn)
 
 
+WITH_OPENING = [project for project, scene in COMPUTERS.items() if scene.film_ends]
+
 COMMANDS = {
     "covers": (computers.cover, COMPUTERS),
     "phones": (phones.cover, PHONES),
-    "openings": (computers.opening, COMPUTERS),
+    "openings": (computers.opening, WITH_OPENING),
     "measure": (phones.measure, PHONES),
     "corners": (corners, ()),
 }

@@ -39,6 +39,15 @@ describe('os textos', () => {
     assert.deepEqual(loose, []);
   });
 
+  test('o negrito e as ligações ficam todos resolvidos: nenhuma marca chega à página', () => {
+    const raw = pairs
+      .flatMap(([path, { pt, en }]) => [pt, en].map((text) => [path, text]))
+      .filter(([, text]) => typeof text === 'string')
+      .filter(([, text]) => parseRichText(text).some((part) => /\*\*|\]\(/.test(part.text)))
+      .map(([path]) => path);
+    assert.deepEqual(raw, []);
+  });
+
   test('o negrito e as ligações são os mesmos nas duas línguas', () => {
     const marks = (text) =>
       parseRichText(text)

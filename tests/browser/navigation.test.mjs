@@ -146,7 +146,7 @@ describe('de um sítio para outro', needsBrowser, () => {
     await scrollTo(page, '#p-nsedu');
     await settle(page);
     const before = await page.evaluate(() => scrollY);
-    await page.locator('#p-nsedu h3 a').tap();
+    await page.locator('#p-nsedu .project-card-name a').tap();
     await page.waitForURL('**/projeto-nsedu.html');
     await page.goBack();
     await page.waitForTimeout(500);

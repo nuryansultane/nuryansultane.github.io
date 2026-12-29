@@ -34,7 +34,8 @@ python3 artwork/scenes/make.py phones      # media/<projeto>/phone.webp
 python3 artwork/scenes/make.py openings    # media/<projeto>/opening.mp4 e a imagem do fim (uns minutos)
 ```
 
-Só alguns projetos: `make.py covers nserp seaview`.
+Só alguns projetos: `make.py covers nserp seaview`. Aberturas só têm os projetos que a página inicial mostra num computador, os
+que dizem em `scenes.py` onde a câmara acaba (`film_ends`).
 
 Na página inicial cada abertura passa uma vez, sem som, quando o projeto aparece: o sistema a encher o ecrã e a câmara a
 recuar até ao sítio onde se usa. O último fotograma é a imagem que já lá está, por isso quem tem menos movimento, poupança

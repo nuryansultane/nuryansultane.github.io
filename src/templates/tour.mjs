@@ -26,7 +26,7 @@ const introduction = (project) => html`
 const facts = (project) => html`
 <div class="tour-facts">
   <div class="tour-numbers">
-    ${project.numbers.map(({ value, label }) => html`<div><b>${value}</b><span ${en(label)}>${pt(label)}</span></div>`)}
+    ${project.numbers.map(({ value, label }) => html`<div><b ${en(value)}>${pt(value)}</b><span ${en(label)}>${pt(label)}</span></div>`)}
   </div>
   <ul class="tour-highlights">
     ${project.highlights.map((highlight) => html`<li ${enRich(highlight)}>${rich(highlight)}</li>`)}

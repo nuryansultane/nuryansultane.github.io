@@ -1,7 +1,8 @@
 /*
- * The projects on the home page. The first ones are wide, the scene reaching past the text column; the others are a list. Each
- * one is the same system on a computer and on a phone. data-opening is the short film that opens the screen
- * (components/card-openings.js); its last frame is the picture that is already there.
+ * The projects on the home page: the first one wide, the scene reaching past the text column; then the companies that use it,
+ * each on the phone; and then the others, each on a computer and on a phone. On a phone they are all rows, but the first.
+ * data-opening is the short film that opens the screen (components/card-openings.js); its last frame is the picture that is
+ * already there.
  */
 .work-section {
   padding-block: clamp(40px, 4.5vw, 64px) 0;
@@ -24,7 +25,19 @@
   line-height: 1.5;
 }
 
+.project-group-title {
+  margin-bottom: clamp(18px, 2.2vw, 30px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.45rem, 2.7vw, 2.4rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
 .project-card {
+  /* how far its picture reaches past the text column, on each side */
+  --beyond: 0px;
   position: relative;
   display: grid;
   scroll-margin-top: calc(60px + 28px);
@@ -58,7 +71,7 @@
   scale: 1.075;
 }
 
-/* the whole card is the link of its name */
+/* the whole card is the link of its name, pictures and all */
 .project-card-name {
   font: inherit;
   line-height: 1.04;
@@ -66,7 +79,7 @@
 .project-card-name a::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 calc(var(--beyond) * -1);
   z-index: 1;
   border-radius: var(--radius-large);
 }
@@ -124,7 +137,7 @@
 .project-card-facts dd {
   font-weight: 500;
 }
-.project-card-facts a {
+.project-card-note a {
   position: relative;
   z-index: 2;
   text-decoration: underline;
@@ -132,7 +145,7 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
-.project-card-facts a:hover {
+.project-card-note a:hover {
   color: var(--accent-text);
 }
 
@@ -142,21 +155,15 @@
     gap: 20px;
   }
   .project-card-large {
+    --beyond: clamp(0px, (100vw - 1280px)/2, 80px);
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(22px, 2.4vw, 34px) clamp(28px, 4vw, 56px);
   }
   .project-card-large .project-card-scenes {
-    --beyond: clamp(0px, (100vw - 1280px)/2, 80px);
     grid-column: 1/-1;
     margin-inline: calc(var(--beyond) * -1);
     grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
     height: clamp(270px, 40vw, 600px);
-  }
-  .project-card-large:nth-child(even) .project-card-scenes {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-  }
-  .project-card-large:nth-child(even) .project-card-computer {
-    order: 2;
   }
   .project-card-large .project-card-name {
     font-size: clamp(2rem, 3.7vw, 3.4rem);
@@ -174,31 +181,37 @@
     margin-top: 22px;
   }
 
-  .project-card-small {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: center;
+  .project-group-cards {
+    display: grid;
+    gap: clamp(18px, 2vw, 28px);
+  }
+  .project-group-companies .project-group-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .project-group-others .project-group-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-group .project-card {
+    align-content: start;
+    gap: 18px;
+  }
+  .project-group .project-card-name {
+    font-size: clamp(1.04rem, 0.3rem + 1.6vw, 1.7rem);
+  }
+  .project-group .project-card-kind {
+    margin-top: 4px;
+  }
+  .project-group .project-card-text,
+  .project-group .project-card-note {
+    margin-top: 10px;
+  }
+  .project-card-company .project-card-phone {
+    aspect-ratio: 4/5;
   }
   .project-card-small .project-card-scenes {
     grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
     gap: 14px;
-    height: clamp(190px, 23vw, 310px);
-  }
-  .project-card-small .project-card-name {
-    font-size: clamp(1.6rem, 2.5vw, 2.25rem);
-  }
-  .project-card-small .project-card-kind {
-    margin-top: 4px;
-  }
-  .project-card-small .project-card-text,
-  .project-card-small .project-card-note {
-    margin-top: 12px;
-  }
-  .project-card-large + .project-card-small {
-    margin-top: clamp(0px, 1vw, 12px);
-  }
-  .project-card-small + .project-card-small {
-    margin-top: calc(clamp(56px, 6.4vw, 92px) * -0.45);
+    height: clamp(170px, 20vw, 270px);
   }
 }
 
@@ -216,7 +229,7 @@
   }
   .project-card-computer {
     grid-column: 1/-1;
-    margin: 0 -20px 16px;
+    margin: 0 calc(var(--beyond) * -1) 16px;
     border-radius: 0;
     aspect-ratio: 16/10;
   }
@@ -261,7 +274,11 @@
   }
 
   .project-card-large {
+    --beyond: 20px;
     grid-template-rows: auto auto 1fr auto;
+  }
+  .project-card-large a:focus-visible::after {
+    outline-offset: -3px;
   }
   .project-card-large .project-card-heading {
     padding-top: 2px;
@@ -271,18 +288,22 @@
     align-self: start;
   }
 
-  .project-card-small .project-card-computer {
+  .project-group-cards {
+    display: grid;
+    gap: 28px;
+  }
+  .project-group .project-card-computer {
     display: none;
   }
-  .project-card-small .project-card-phone {
+  .project-group .project-card-phone {
     aspect-ratio: 3/4;
     grid-row: auto;
   }
-  .project-card-small .project-card-heading {
+  .project-group .project-card-heading {
     align-self: center;
   }
-  .project-card-small + .project-card-small {
-    margin-top: -20px;
+  .project-group .project-card-name {
+    font-size: clamp(1.08rem, 5.5vw, 1.34rem);
   }
 }
 @media (max-width: 350px) {

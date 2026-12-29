@@ -10,7 +10,7 @@ export const navigation = {
 
 export const header = {
   landmark: { pt: 'Principal', en: 'Main' },
-  openProjects: { pt: 'Ver os cinco projetos', en: 'See the five projects' },
+  openProjects: { pt: 'Ver todos os projetos', en: 'See all the projects' },
   openCommands: { pt: 'Abrir comandos', en: 'Open commands' },
   changeTheme: { pt: 'Mudar tema', en: 'Change theme' },
   /** The button shows the other language, written in that language. */
@@ -49,11 +49,6 @@ export const palette = {
     preferences: { pt: 'Preferências', en: 'Preferences' },
   },
   commands: {
-    projects: { pt: 'Ir para Projetos', en: 'Go to Projects' },
-    services: { pt: 'Ir para Serviços', en: 'Go to Services' },
-    stack: { pt: 'Ir para Stack', en: 'Go to Stack' },
-    career: { pt: 'Ir para Percurso', en: 'Go to Journey' },
-    contact: { pt: 'Ir para Contacto', en: 'Go to Contact' },
     copyEmail: { pt: 'Copiar e-mail', en: 'Copy email' },
     openWhatsapp: { pt: 'Abrir WhatsApp', en: 'Open WhatsApp' },
     openLinkedin: { pt: 'Abrir LinkedIn', en: 'Open LinkedIn' },

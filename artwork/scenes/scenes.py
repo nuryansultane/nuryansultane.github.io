@@ -27,18 +27,18 @@ class Computer:
 
     grain: float
     cover: Camera
-    film: tuple[Camera, Camera]
-    """Where the camera is at the beginning and at the end of the opening."""
-
     bar: int = 0
     """The height of the browser bar over a page of 1080: laptops of 16:10 have it, so the page keeps its shape."""
 
     title: str = ""
     starts_at: float = 0
-    """Where the recording starts for the opening, in seconds."""
+    """Where the recording starts, in seconds."""
 
     cover_at: float = 0
-    """The moment of the opening that is on the cover."""
+    """The moment that is on the cover, in seconds."""
+
+    film_ends: Camera | None = None
+    """Where the camera is at the end of the opening, for the projects that have one on the home page."""
 
 
 @dataclass(frozen=True)
@@ -58,7 +58,7 @@ COMPUTERS = {
         light=(0.965, 0.985, 1.0),
         grain=5.5,
         cover=Camera(960, 590, 1720),
-        film=(Camera(1010, 580, 2010), Camera(930, 672, 1290)),
+        film_ends=Camera(1010, 580, 2010),
         starts_at=0.4,
         cover_at=0.05,
     ),
@@ -68,7 +68,6 @@ COMPUTERS = {
         light=(0.95, 0.98, 1.0),
         grain=4,
         cover=Camera(1010, 575, 1840),
-        film=(Camera(1024, 576, 2040), Camera(1066, 590, 1490)),
         bar=104,
         title="seaviewapart.com",
         starts_at=0.7,
@@ -80,7 +79,7 @@ COMPUTERS = {
         light=(1, 0.99, 0.97),
         grain=5,
         cover=Camera(1010, 560, 1700),
-        film=(Camera(980, 590, 1990), Camera(1036, 500, 1330)),
+        film_ends=Camera(980, 590, 1990),
         cover_at=0.2,
     ),
     "nsedu": Computer(
@@ -89,7 +88,7 @@ COMPUTERS = {
         light=(0.98, 0.992, 0.985),
         grain=5,
         cover=Camera(900, 530, 1700),
-        film=(Camera(1000, 576, 2000), Camera(950, 480, 1330)),
+        film_ends=Camera(1000, 576, 2000),
         bar=100,
         title="nsEDU",
         cover_at=3.4,
@@ -100,7 +99,6 @@ COMPUTERS = {
         light=(0.93, 0.97, 1.0),
         grain=5,
         cover=Camera(1024, 600, 1560),
-        film=(Camera(1024, 590, 1960), Camera(1024, 620, 1110)),
         bar=90,
         title="Luxacess Bedrooms",
         starts_at=0.3,
@@ -112,7 +110,6 @@ COMPUTERS = {
         light=(0.95, 0.975, 1.0),
         grain=4.5,
         cover=Camera(1030, 566, 1720),
-        film=(Camera(1024, 576, 2040), Camera(1038, 540, 1330)),
         bar=100,
         title="LemServ",
     ),

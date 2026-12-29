@@ -1,8 +1,5 @@
-/* from one page to the next, the page fades and the header stays where it is */
+/* from one page to the next, the page fades (templates/head.mjs asks for it) and the header stays where it is */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
   .site-header {
     view-transition-name: site-header;
   }

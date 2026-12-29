@@ -66,8 +66,8 @@ export const resume = {
           where: 'LemServices',
           points: [
             {
-              pt: 'Apoio à gestão diária e decoração de eventos. Empresa-piloto do nsERP.',
-              en: 'Daily management support and event decoration. Pilot company for nsERP.',
+              pt: 'Apoio à gestão diária e decoração de eventos. Primeira empresa a usar o nsERP.',
+              en: 'Daily management support and event decoration. First company to use nsERP.',
             },
           ],
         },
@@ -76,6 +76,25 @@ export const resume = {
     {
       title: { pt: 'Projetos', en: 'Projects' },
       entries: [
+        {
+          name: 'nsERP',
+          where: { pt: 'Sistema de gestão e loja online', en: 'Management system and online shop' },
+          when: { pt: '2026 · em uso em três empresas', en: '2026 · in use at three companies' },
+          about: {
+            pt: 'Projeto de monografia · Laravel 12, React 19, TypeScript, MariaDB',
+            en: 'Thesis project · Laravel 12, React 19, TypeScript, MariaDB',
+          },
+          points: [
+            {
+              pt: 'Usado pela LemServices, Seaview e Luxacess Bedrooms, cada uma com a sua marca.',
+              en: 'Used by LemServices, Seaview and Luxacess Bedrooms, each with its own brand.',
+            },
+            {
+              pt: 'Vendas, reservas, facturação, stock e M-Pesa; mais de 370 testes automáticos.',
+              en: 'Sales, bookings, invoicing, stock and M-Pesa; more than 370 automated tests.',
+            },
+          ],
+        },
         {
           name: 'Seaview',
           where: { pt: 'Reservas online e painel de gestão', en: 'Online bookings and management panel' },
@@ -107,25 +126,6 @@ export const resume = {
             {
               pt: 'Em português e inglês, com o mesmo stock do balcão. Confirmar o pagamento faz a venda, a factura e o recibo. Mais de 430 testes automáticos.',
               en: 'In Portuguese and English, sharing its stock with the counter. Confirming a payment creates the sale, invoice and receipt. More than 430 automated tests.',
-            },
-          ],
-        },
-        {
-          name: 'nsERP',
-          where: { pt: 'Sistema de gestão empresarial', en: 'Business management system' },
-          when: '2026',
-          about: {
-            pt: 'Projeto de monografia, testado na LemServices · Laravel 12, React 19, TypeScript',
-            en: 'Thesis project, piloted at LemServices · Laravel 12, React 19, TypeScript',
-          },
-          points: [
-            {
-              pt: 'Sete módulos, das vendas e reservas ao stock, com IVA automático.',
-              en: 'Seven modules, from sales and bookings to stock, with automatic VAT.',
-            },
-            {
-              pt: 'Pagamentos M-Pesa, loja online, auditoria e mais de 370 testes automáticos.',
-              en: 'M-Pesa payments, online shop, audit trail and more than 370 automated tests.',
             },
           ],
         },

@@ -6,17 +6,19 @@ Portfólio pessoal de **Nuryan Sultane**, programador full-stack em Moçambique,
 
 ## Projetos
 
-- **nsERP**: sistema de gestão empresarial com vendas, reservas, orçamentos, facturação, stock, pagamentos M-Pesa e loja online.
-- **Seaview**: site de reservas directas e painel de gestão para apartamentos com serviços de hotel, publicado para um cliente em [seaviewapart.com](https://seaviewapart.com).
+- **nsERP**: sistema de gestão com vendas, reservas, facturação, compras, stock, pagamentos M-Pesa e loja online. Está em uso
+  em três empresas, cada uma com a sua instalação e a sua marca:
+  - **LemServices**: aluguer de mobiliário e tendas para eventos, com o site, as reservas por data e as facturas. Foi a primeira.
+  - **Seaview**: reservas directas de apartamentos com serviços de hotel e o painel da recepção, em [seaviewapart.com](https://seaviewapart.com).
+  - **Luxacess Bedrooms**: loja online de quartos e mobiliário, em português e inglês, ainda por abrir ao público.
 - **EduFuturo Digital**: plataforma de ensino online com cursos em vídeo, exercícios, certificados, assistente de estudo e analítica para instrutores.
 - **nsEDU**: gestão académica para faculdades e escolas, com matrículas, notas e pautas, propinas e portal do estudante (em desenvolvimento).
-- **Luxacess Bedrooms**: loja online de quartos e mobiliário, em português e inglês, com o painel de gestão do nsERP; feita para um cliente e ainda por abrir ao público.
 
 ## O que o site faz
 
 - Modo claro e escuro, português e inglês (`?lang=en` abre em inglês), e a escolha fica guardada no navegador.
-- Cada projeto abre no próprio ecrã e a câmara recua até ao sítio onde se usa: quatro segundos, sem som, uma vez. Com menos
-  movimento, poupança de dados ou uma ligação lenta fica só a imagem.
+- Na página inicial, o ecrã de um computador abre cheio e a câmara recua até ao sítio onde o sistema se usa: quatro segundos,
+  sem som, uma vez. Com menos movimento, poupança de dados ou uma ligação lenta fica só a imagem.
 - Uma visita guiada por projeto, com os ecrãs verdadeiros, um vídeo curto e o sistema no telemóvel.
 - Paleta de comandos (Ctrl/⌘ + K), esfera de tecnologias que se arrasta e um formulário que prepara a mensagem no WhatsApp.
 - Funciona sem JavaScript, só com o teclado e com leitores de ecrã.
@@ -57,15 +59,15 @@ scripts do navegador só partilham com o resto as funções puras e meia dúzia 
 
 ### Mudar alguma coisa
 
-| O quê                  | Onde                                                                                                                       |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Um texto               | `src/content/`, sempre nas duas línguas (`{ pt, en }`)                                                                     |
-| Um contacto            | `src/content/contacts.mjs`: muda no site, no currículo e no que os motores de busca lêem                                   |
-| Um projeto novo        | um ficheiro em `src/content/projects/`, uma linha no `index.mjs` e a pasta `media/<projeto>/`; os testes dizem o que falta |
-| O currículo            | `src/content/resume.mjs` e `npm run resume`                                                                                |
-| As imagens de partilha | `npm run share-images`, quando muda o primeiro ecrã, o nome ou o lugar de um projeto                                       |
-| As cenas dos projetos  | [`artwork/scenes/LEIA-ME.md`](artwork/scenes/LEIA-ME.md)                                                                   |
-| A data do mapa do site | `updated`, em `src/content/site.mjs`                                                                                       |
+| O quê                  | Onde                                                                                                                                                              |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Um texto               | `src/content/`, sempre nas duas línguas (`{ pt, en }`)                                                                                                            |
+| Um contacto            | `src/content/contacts.mjs`: muda no site, no currículo e no que os motores de busca lêem                                                                          |
+| Um projeto novo        | um ficheiro em `src/content/projects/`, uma linha no `index.mjs`, o seu lugar em `src/content/home.mjs` e a pasta `media/<projeto>/`; os testes dizem o que falta |
+| O currículo            | `src/content/resume.mjs` e `npm run resume`                                                                                                                       |
+| As imagens de partilha | `npm run share-images`, quando muda o primeiro ecrã, o nome ou o lugar de um projeto                                                                              |
+| As cenas dos projetos  | [`artwork/scenes/LEIA-ME.md`](artwork/scenes/LEIA-ME.md)                                                                                                          |
+| A data do mapa do site | `updated`, em `src/content/site.mjs`                                                                                                                              |
 
 ## Segurança
 

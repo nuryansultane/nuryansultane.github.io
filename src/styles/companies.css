@@ -1,0 +1,81 @@
+/* the companies that use a system: a photograph of where each one works, and what it uses the system for */
+.companies {
+  padding-bottom: clamp(64px, 8vw, 110px);
+}
+.companies-list {
+  display: grid;
+  gap: 28px;
+}
+.project-company {
+  position: relative;
+}
+.project-company-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background: var(--screen);
+}
+.project-company-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  transition: scale 0.9s var(--ease-out);
+}
+.project-company:hover img {
+  scale: 1.035;
+}
+.project-company h3 {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.04rem, 0.3rem + 1.6vw, 1.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+/* the whole of it is the link of its name */
+.project-company a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-large);
+}
+.project-company a:focus-visible {
+  outline: none;
+}
+.project-company a:focus-visible::after {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 6px;
+}
+.project-company .icon {
+  width: 0.62em;
+  height: 0.62em;
+  margin-left: 0.36em;
+  stroke-width: 1.7;
+  vertical-align: 0.04em;
+}
+.project-company:hover .icon {
+  translate: 4px 0;
+}
+.project-company p {
+  margin-top: 6px;
+  max-width: 46ch;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+@media (min-width: 760px) {
+  .companies-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 28px);
+  }
+}
+@media (max-width: 759px) {
+  .project-company-photo img {
+    aspect-ratio: 16/9;
+  }
+  .project-company h3 {
+    margin-top: 12px;
+    font-size: 1.3rem;
+  }
+}

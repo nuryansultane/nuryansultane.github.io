@@ -1,6 +1,6 @@
 import { career } from '../content/career.mjs';
 import { home } from '../content/home.mjs';
-import { homeOrder } from '../content/projects/index.mjs';
+import { projectById } from '../content/projects/index.mjs';
 import { services } from '../content/services.mjs';
 import { site } from '../content/site.mjs';
 import { contactSection } from '../templates/contact-section.mjs';
@@ -8,7 +8,7 @@ import { html, trusted } from '../templates/html.mjs';
 import { icon, logo } from '../templates/icon.mjs';
 import { alt, en, enRich, href, label, newTab, pt, rich } from '../templates/language.mjs';
 import { textLink } from '../templates/links.mjs';
-import { projectCard } from '../templates/project-card.mjs';
+import { companyCard, largeCard, smallCard } from '../templates/project-card.mjs';
 import { sectionTitle } from '../templates/section-title.mjs';
 import { technologiesLabel, technologyName } from '../templates/technology.mjs';
 
@@ -85,14 +85,26 @@ const technologyStrip = html`
   </div>
 </div>`;
 
+const { projects: work } = home;
+
+const projectGroup = ({ id, title, projects }, card) => html`
+<section class="project-group project-group-${id}" aria-labelledby="group-${id}">
+  <h3 class="project-group-title" id="group-${id}" ${en(title)}>${pt(title)}</h3>
+  <div class="project-group-cards">
+    ${projects.map((project) => card(projectById(project)))}
+  </div>
+</section>`;
+
 const projectsSection = html`
 <section class="work-section" id="projetos">
   <div class="container">
-    ${sectionTitle({ name: home.projects.title, summary: home.projects.summary })}
+    ${sectionTitle({ name: work.title, summary: work.summary })}
     <div class="project-list">
-      ${homeOrder.map(projectCard)}
+      ${largeCard(projectById(work.first))}
+      ${projectGroup({ id: 'companies', ...work.companies }, companyCard)}
+      ${projectGroup({ id: 'others', ...work.others }, smallCard)}
     </div>
-    <p class="project-list-note" ${en(home.projects.note)}>${pt(home.projects.note)}</p>
+    <p class="project-list-note" ${en(work.note)}>${pt(work.note)}</p>
   </div>
 </section>`;
 

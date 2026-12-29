@@ -14,18 +14,11 @@ export const luxacess = {
 
   /** Its place on the home page. */
   card: {
-    size: 'large',
     text: {
-      pt: 'Loja de quartos e mobiliário em português e inglês. O site e o balcão usam o mesmo stock, e o painel leva cada pedido até à factura.',
-      en: 'A bedroom and furniture shop in Portuguese and English. The website and the shop floor share the same stock, and the panel takes each order through to the invoice.',
+      pt: 'Loja online de quartos e mobiliário, com o mesmo stock do balcão e o pedido seguido até à factura.',
+      en: 'An online shop for bedrooms and furniture, sharing its stock with the shop floor and taking each order to the invoice.',
     },
-    status: { pt: 'Terminada, por abrir ao público', en: 'Finished, not yet open to the public' },
-    tests: '430+',
-    security: { pt: '41 ameaças estudadas', en: '41 threats studied' },
-    sceneAlt: {
-      pt: 'Luxacess Bedrooms num portátil, num quarto: as peças da loja',
-      en: 'Luxacess Bedrooms on a laptop in a bedroom: the pieces in the shop',
-    },
+    note: { pt: 'Terminada, por abrir ao público.', en: 'Finished, not yet open to the public.' },
   },
 
   intro: {

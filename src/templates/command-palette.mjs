@@ -11,22 +11,15 @@ const { groups, commands } = words;
  * A command goes to an address of the site (`go`) or presses a button or a link that every page has (`press`, by its id).
  * The script only filters, moves and opens what is written here.
  */
-const goTo = (id, text) => {
-  const { icon: symbol, address } = pageLink(id);
-  return { text, symbol, go: address };
+const goTo = (id) => {
+  const { icon: symbol, name, address } = pageLink(id);
+  return { text: name, symbol, go: address };
 };
 
 const list = [
   {
     group: groups.pages,
-    commands: [
-      goTo('home', pageLink('home').name),
-      goTo('projects', commands.projects),
-      goTo('services', commands.services),
-      goTo('stack', commands.stack),
-      goTo('career', commands.career),
-      goTo('contact', commands.contact),
-    ],
+    commands: ['home', 'projects', 'services', 'stack', 'career', 'contact'].map(goTo),
   },
   {
     group: groups.projects,

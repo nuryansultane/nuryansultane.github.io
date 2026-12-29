@@ -76,6 +76,14 @@ describe('cada página', () => {
 const contentOf = ({ elements }, name) =>
   elements.find(({ attributes: a }) => a.name === name || a.property === name)?.attributes.content;
 
+test('a passagem suave entre páginas é pedida antes de o estilo chegar', () => {
+  for (const { file } of sitePages) {
+    const text = files.get(file);
+    const asked = text.indexOf('@view-transition');
+    assert.ok(asked > 0 && asked < text.indexOf('rel="stylesheet"'), file);
+  }
+});
+
 describe('as imagens e os vídeos', () => {
   test('estão todos à vista em alguma página: nenhum ficheiro a mais', async () => {
     const shown = new Set([

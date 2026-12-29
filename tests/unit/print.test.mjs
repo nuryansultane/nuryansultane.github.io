@@ -38,7 +38,8 @@ describe('o currículo', () => {
     test(`${file}: diz de cada projeto os mesmos testes que a página dele`, () => {
       const entries = text.split('<article>').map((entry) => entry.split('</article>')[0]);
       for (const project of projects) {
-        const entry = entries.find((one) => one.includes(`<h3>${project.fullName ?? project.name}`));
+        // A company where the author also worked is there by its job.
+        const entry = entries.find((one) => one.split('</h3>')[0].includes(project.fullName ?? project.name));
         assert.ok(entry, `falta ${project.name}`);
         const [, said] = /(\d+) (?:testes automáticos|automated tests)/.exec(entry) ?? [];
         const shown = project.numbers.find(({ label }) => /testes/.test(label.pt))?.value;
