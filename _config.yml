@@ -1,6 +1,7 @@
 # O GitHub Pages publica só o site. O código-fonte, as ferramentas, os testes e a documentação ficam no repositório.
 exclude:
   - artwork
+  - LICENSE
   - README.md
   - docs
   - eslint.config.js

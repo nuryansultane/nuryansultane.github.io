@@ -106,3 +106,7 @@ Sem ele, os testes do navegador são saltados e o resto funciona na mesma.
 - WhatsApp: +258 87 504 3136
 - GitHub: [nuryansultane](https://github.com/nuryansultane)
 - LinkedIn: [Nuryan Sultane](https://www.linkedin.com/in/nuryan-sultane-01371044a)
+
+## Licença
+
+© 2026 Nuryan Sultane. Todos os direitos reservados. O texto completo e os componentes de terceiros estão em [LICENSE](LICENSE).

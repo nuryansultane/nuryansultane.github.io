@@ -1,0 +1,44 @@
+Portfólio de Nuryan Sultane
+https://nuryansultane.github.io
+
+Copyright © 2026 Nuryan Sultane. Todos os direitos reservados.
+
+Este site e o respectivo código-fonte são propriedade de Nuryan Sultane.
+Não é permitido copiar, modificar, distribuir, sublicenciar, vender ou usar
+este trabalho, no todo ou em parte, sem autorização prévia e por escrito
+do titular.
+
+O SOFTWARE É FORNECIDO "TAL COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO.
+
+
+Empresas e marcas
+-----------------
+
+Os nomes, os logótipos e as fotografias das empresas que aparecem nos ecrãs
+dos projectos e as marcas das tecnologias não são abrangidos por esta
+licença: pertencem aos respectivos titulares.
+
+
+Componentes de terceiros
+------------------------
+
+O site usa componentes que NÃO são abrangidos por esta licença e continuam
+sujeitos às licenças dos respectivos autores:
+
+1. GSAP e ScrollTrigger, em assets/vendor.
+   Licença padrão da GSAP (https://gsap.com/standard-license).
+   Copyright (c) 2024 GreenSock.
+
+2. Lenis, em assets/vendor.
+   Licença MIT, em assets/vendor/LICENCA-lenis.txt.
+   Copyright (c) 2024 darkroom.engineering.
+
+3. As letras Archivo e IBM Plex, em assets/fonts.
+   Licença SIL Open Font License 1.1, em assets/fonts/LICENCA-archivo.txt e
+   assets/fonts/LICENCA-ibm-plex.txt.
+
+4. Os logótipos das tecnologias, em src/content/technologies.mjs
+   (Simple Icons). Licença CC0 1.0.
+
+As ferramentas que constroem e testam o site (esbuild, ESLint, Prettier e
+axe-core, entre outras) têm as suas próprias licenças, na pasta node_modules/.
