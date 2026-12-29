@@ -26,6 +26,8 @@ export function contentSecurityPolicy(html) {
     'img-src': [OWN_FILES],
     'font-src': [OWN_FILES],
     'media-src': [OWN_FILES],
+    // The site asks for nothing by itself: this is for the tools that measure it, which read robots.txt from inside the page.
+    'connect-src': [OWN_FILES],
     'base-uri': [NOTHING],
     'form-action': [NOTHING],
     'require-trusted-types-for': ["'script'"],

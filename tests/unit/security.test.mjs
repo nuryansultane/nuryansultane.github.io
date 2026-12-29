@@ -30,6 +30,7 @@ describe('a política de segurança do conteúdo', () => {
         'img-src': ["'self'"],
         'font-src': ["'self'"],
         'media-src': ["'self'"],
+        'connect-src': ["'self'"],
         'base-uri': ["'none'"],
         'form-action': ["'none'"],
         'require-trusted-types-for': ["'script'"],
