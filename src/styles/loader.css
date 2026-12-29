@@ -1,0 +1,51 @@
+/* the opening of the first visit: a count while the portrait and the letters arrive (scripts/intro.js and motion/intro.js) */
+.loader {
+  display: none;
+}
+.is-loading .loader {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--background);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px))
+    calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+}
+.is-loading body {
+  overflow: hidden;
+}
+.loader-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.loader-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(5rem, 24vw, 22rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  align-self: flex-end;
+}
+.loader-bar {
+  height: 2px;
+  background: var(--line);
+  margin-top: 16px;
+}
+.loader-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.loader-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateY(101%);
+}

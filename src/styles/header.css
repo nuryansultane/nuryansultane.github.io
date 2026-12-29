@@ -1,0 +1,247 @@
+.site-header {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 80;
+  color: var(--text);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s,
+    border-color 0.35s;
+}
+.site-header > .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+  gap: 16px;
+  transition: height 0.35s var(--ease-out);
+}
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--background) 93%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: var(--line);
+}
+.site-header.is-scrolled > .container {
+  height: 60px;
+}
+.site-header.is-open {
+  background: var(--background);
+  border-bottom-color: var(--line);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.header-side {
+  display: flex;
+  align-items: center;
+}
+
+.header-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.94rem;
+}
+.header-nav a {
+  color: var(--text-muted);
+  transition: color 0.25s;
+}
+.header-nav a:hover,
+.header-nav a.is-active {
+  color: var(--text);
+}
+
+/* the word rolls up and its copy comes into its place */
+.rolling-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.4em;
+  line-height: 1.4em;
+}
+.rolling-link span {
+  display: block;
+  transition: transform 0.5s var(--ease-out);
+}
+.rolling-link span + span {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.rolling-link:hover span {
+  transform: translateY(-100%);
+}
+
+/* "Contacto" is a button: always in sight, so nothing has to float over the page */
+.header-nav .header-contact {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--background);
+  font-weight: 500;
+  transition: background-color 0.25s;
+}
+.header-nav .header-contact:hover,
+.header-nav .header-contact.is-active {
+  color: var(--background);
+}
+.header-nav .header-contact:hover {
+  background: color-mix(in srgb, var(--text) 84%, var(--background));
+}
+
+/* the blue line under the section being read */
+.header-indicator {
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition:
+    left 0.45s var(--ease-out),
+    width 0.45s var(--ease-out),
+    opacity 0.3s;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 14px;
+}
+.tool-button {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: background-color 0.25s;
+}
+.tool-button:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.tool-button .icon {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.6s var(--ease-out);
+}
+.tool-button:active .icon {
+  transform: rotate(90deg) scale(0.85);
+}
+.shortcut-button {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* the sun on the dark page and the moon on the light one: what a press changes to */
+:root:not([data-theme='light']) .tool-button .icon-moon,
+:root[data-theme='light'] .tool-button .icon-sun {
+  display: none;
+}
+
+.menu-button {
+  display: none;
+  grid-auto-flow: column;
+  gap: 8px;
+  padding: 0 14px;
+  font-size: 0.94rem;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.menu-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.menu-button path {
+  transition: transform 0.35s var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.menu-button[aria-expanded='true'] .menu-line-top {
+  transform: translateY(2.5px) rotate(45deg);
+}
+.menu-button[aria-expanded='true'] .menu-line-bottom {
+  transform: translateY(-2.5px) rotate(-45deg);
+}
+
+/* a finger needs more room, and has no keyboard for the shortcut */
+@media (pointer: coarse) {
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .tool-button {
+    height: 40px;
+    min-width: 40px;
+  }
+  .shortcut-button {
+    display: none;
+  }
+}
+
+/* on a phone the pages are in the Menu button; from the tablet on there is room for the links */
+@media (max-width: 720px) {
+  .header-nav,
+  .shortcut-button {
+    display: none;
+  }
+  .menu-button {
+    display: inline-grid;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 210;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 0.25s;
+}
+.skip-link:focus {
+  transform: none;
+  transition: none;
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* how far down the page the reading goes */
+.reading-progress {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 85;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}

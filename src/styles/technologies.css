@@ -1,0 +1,14 @@
+/* the colour of each technology is in content/technologies.mjs; tools/build.mjs writes them here as .technology-<id> */
+@import 'technology-colours';
+
+.logo {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+}
+.logo-outlined {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}

@@ -1,0 +1,82 @@
+/* the text, and the portrait framed in front of the same studio wall */
+.about {
+  padding-block: clamp(64px, 8.5vw, 124px) clamp(56px, 6vw, 88px);
+}
+.about .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+@media (min-width: 721px) {
+  .about .container {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(48px, 7vw, 104px);
+  }
+}
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 2.2vw, 26px);
+}
+.about-statement {
+  font-size: clamp(1.5rem, 2.75vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.about-statement b {
+  font-weight: 600;
+}
+.word {
+  display: inline-block;
+}
+
+.about-list {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+.about-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.about-list span {
+  color: var(--text-muted);
+}
+.about-list b {
+  font-weight: 500;
+}
+@media (min-width: 560px) {
+  .about-list li {
+    grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+  }
+}
+
+.about-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  aspect-ratio: 4/5;
+  background:
+    linear-gradient(transparent 93%, var(--studio-floor) 98%),
+    radial-gradient(90% 70% at 50% 34%, var(--studio-wall), var(--studio-wall-edge));
+}
+.about-photo img {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  height: 88%;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+}
+@media (max-width: 720px) {
+  .about-photo {
+    aspect-ratio: 1/1;
+  }
+}

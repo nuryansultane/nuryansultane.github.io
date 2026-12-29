@@ -1,0 +1,37 @@
+/* a link with an arrow */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 1.02rem;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.text-link .icon {
+  width: 17px;
+  height: 17px;
+}
+.text-link:hover .icon {
+  translate: 4px 0;
+}
+.text-link-small {
+  font-size: 1rem;
+  gap: 7px;
+  white-space: nowrap;
+  text-underline-offset: 6px;
+}
+.text-link-small .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* the projects where something was done, in the rows of the services and of the career */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}

@@ -1,0 +1,82 @@
+/*
+ * Colours, letters and measures. The page is dark; scripts/head.js puts data-theme="light" on the <html> when the visitor
+ * chose it, or when their device asks for it, before the first paint.
+ */
+:root {
+  color-scheme: dark;
+
+  --background: #08090b;
+  --surface: #0f1013;
+  --card: #121318;
+  --text: #f1f1ee;
+  --text-muted: #9a9da5;
+  --line: rgba(255, 255, 255, 0.1);
+  --outline: rgba(255, 255, 255, 0.4);
+  --glass: rgba(8, 9, 11, 0.55);
+
+  /* blue: for lines and marks, behind white text (it passes 4.5:1) and as text */
+  --accent: #4f6bff;
+  --accent-solid: #4761f8;
+  --accent-text: #a9b6ff;
+  --on-accent: #ffffff;
+  --code: #3ecf8e;
+
+  /* the studio wall behind the two portraits */
+  --studio-light: #30343f;
+  --studio-light-edge: #171920;
+  --studio-wall: #ccd0d9;
+  --studio-wall-edge: #8b909c;
+  --studio-floor: #0c0c0e;
+
+  /* the band of the services, dark in the two themes */
+  --band: var(--card);
+  --band-text: #f1f1ee;
+  --band-text-muted: #a6a9b1;
+  --band-line: rgba(255, 255, 255, 0.15);
+  --band-mark: #6f86ff;
+
+  /* the screens of the projects and the window around them, always dark: --screen is there until the picture arrives */
+  --screen: #0b0c0f;
+  --screen-text: #e6e8ef;
+  --screen-code: #3ecf8e;
+  --device: #141519;
+  --device-mark: #2c2e34;
+  --device-title: #7d8089;
+  --device-text: #b9bcc4;
+
+  --font-display: 'Archivo', 'Arial Black', Impact, sans-serif;
+  --font-text: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* two radii: controls, and pictures and panels */
+  --radius: 10px;
+  --radius-large: 14px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-width: 1280px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --background: #f1f2f6;
+  --surface: #e6e8ef;
+  --card: #ffffff;
+  --text: #0e0f12;
+  --text-muted: #4b4e57;
+  --line: rgba(14, 15, 18, 0.12);
+  --outline: rgba(14, 15, 18, 0.35);
+  --glass: rgba(241, 242, 246, 0.7);
+
+  --accent: #3a52f0;
+  --accent-solid: #3a52f0;
+  --accent-text: #2f45d6;
+  --code: #0b7a4b;
+
+  --studio-light: #ffffff;
+  --studio-light-edge: #f6f7fa;
+  --studio-wall: #dfe2e9;
+  --studio-wall-edge: #b9bec9;
+
+  --band: #0e0f12;
+}

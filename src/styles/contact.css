@@ -1,0 +1,227 @@
+.contact {
+  padding-block: clamp(64px, 7.5vw, 112px) clamp(48px, 6vw, 88px);
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+main > section.contact[id] {
+  scroll-margin-top: 0;
+}
+.contact-call {
+  display: block;
+}
+.contact-call .line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.contact-answer {
+  display: block;
+  margin-top: 16px;
+}
+
+/* the direct contacts */
+.contact-rows {
+  display: grid;
+  margin-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  transition: color 0.25s;
+}
+.contact-row:hover {
+  color: var(--accent-text);
+}
+.contact-row > .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.6;
+}
+.contact-row-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+.contact-row-action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.contact-row-action .icon {
+  width: 15px;
+  height: 15px;
+}
+a.contact-row:hover .contact-row-action .icon {
+  translate: 2px -2px;
+}
+
+/* once copied, the drawing becomes a tick that is drawn */
+.contact-row .icon-check,
+.contact-row.is-copied .icon-copy {
+  display: none;
+}
+.contact-row.is-copied .contact-row-action {
+  color: var(--text);
+}
+.contact-row.is-copied .icon-check {
+  display: block;
+  stroke-width: 2.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tick 0.5s var(--ease-out) 0.05s forwards;
+}
+@keyframes tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* the form that writes the WhatsApp message */
+.composer {
+  margin-top: clamp(36px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: clamp(20px, 2.8vw, 36px);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  scroll-margin-top: 84px;
+}
+:root[data-theme='light'] .composer {
+  background: var(--card);
+}
+.composer h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 112%;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.composer-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.composer-kind {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  font-size: 0.94rem;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.composer-kind:hover {
+  border-color: var(--text);
+}
+.composer-kind[aria-pressed='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--background);
+}
+@media (max-width: 520px) {
+  .composer-kind {
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+}
+
+.composer-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.composer-field {
+  position: relative;
+}
+.composer-field input,
+.composer-field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 14px 8px;
+  resize: vertical;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.composer-field textarea {
+  min-height: 132px;
+}
+.composer-field label {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  pointer-events: none;
+  transition:
+    transform 0.3s var(--ease-out),
+    font-size 0.3s,
+    color 0.3s;
+  transform-origin: left;
+}
+.composer-field :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.composer-field :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+  transform: translateY(-9px);
+  font-size: 0.72rem;
+  color: var(--accent-text);
+}
+
+.composer-send {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.composer-send small {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  flex: 1 1 24ch;
+  max-width: 44ch;
+}
+
+/* on the computer, the invitation and the contacts on the left, the form on the right, all on one screen */
+@media (min-width: 960px) {
+  .contact .container {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(48px, 7vw, 104px);
+  }
+  .contact-call {
+    grid-area: 1/1;
+  }
+  .contact-answer {
+    grid-area: 2/1;
+  }
+  .contact-rows {
+    grid-area: 3/1;
+    align-self: end;
+  }
+  .composer {
+    grid-area: 1/2/4/3;
+    margin-top: 0;
+  }
+}

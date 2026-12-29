@@ -1,0 +1,14 @@
+line-length = 110
+target-version = "py311"
+src = ["."]
+
+[lint]
+select = ["B", "C90", "E", "F", "I", "N", "PTH", "SIM", "UP", "W"]
+# the options of ffmpeg read better as they are typed
+ignore = ["SIM905"]
+
+[lint.isort]
+known-first-party = ["composer", "computers", "geometry", "phones", "pictures", "scenes", "screens"]
+
+[lint.pycodestyle]
+max-line-length = 126

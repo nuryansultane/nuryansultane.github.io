@@ -1,0 +1,86 @@
+/* "Projetos" in the header opens every project, with its picture */
+.header-projects {
+  display: inline-flex;
+  align-items: center;
+}
+.header-projects-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 38px;
+  margin-right: -10px;
+  color: var(--text-muted);
+  transition: color 0.25s;
+}
+.header-projects-button .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.7;
+  transition: rotate 0.35s var(--ease-out);
+}
+.header-projects-button:hover,
+.header-projects-button[aria-expanded='true'] {
+  color: var(--text);
+}
+.header-projects-button[aria-expanded='true'] .icon {
+  rotate: 180deg;
+}
+
+.projects-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--background);
+  border-block: 1px solid var(--line);
+  box-shadow: 0 40px 60px -40px rgba(0, 0, 0, 0.4);
+  animation: projects-panel-open 0.35s var(--ease-out);
+}
+.projects-panel[hidden] {
+  display: none;
+}
+@keyframes projects-panel-open {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+.projects-panel .container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+  padding-block: 26px 30px;
+}
+.projects-panel-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--screen);
+}
+.projects-panel-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  transition: scale 0.7s var(--ease-out);
+}
+.projects-panel a:hover img {
+  scale: 1.04;
+}
+.projects-panel b {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+.projects-panel small {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.projects-panel a[aria-current='page'] b {
+  color: var(--accent-text);
+}

@@ -1,0 +1,32 @@
+/* from one page to the next, the page fades and the header stays where it is */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+}
+
+/* who asks for less motion gets none, and everything in its final place */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .tour-step.is-active .tour-step-progress i {
+    transform: scaleX(1);
+  }
+  .contact-row.is-copied .icon-check {
+    stroke-dashoffset: 0;
+  }
+  .device-screen .is-held {
+    opacity: 1;
+  }
+}

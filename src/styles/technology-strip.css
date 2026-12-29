@@ -1,0 +1,27 @@
+/* one line of technologies, in the colours of each one; it moves with the page (motion/technology-strip.js) */
+.technology-strip {
+  padding-block: clamp(20px, 2.2vw, 30px);
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+}
+.technology-strip-row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.technology-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 2.1em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 112%;
+  font-size: clamp(1.15rem, 1.9vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.technology-strip-item .logo {
+  color: var(--technology);
+}

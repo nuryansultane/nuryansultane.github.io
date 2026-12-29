@@ -1,0 +1,78 @@
+/* the same system on a phone: one photograph and three real screens, all at the same height */
+.phone-screens {
+  padding-bottom: clamp(64px, 8vw, 110px);
+}
+.phone-screens-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.phone-screens-head h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.phone-screens-head p {
+  max-width: 56ch;
+}
+.phone-screens-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.538fr) repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.phone-screens-row img {
+  width: 100%;
+  border-radius: var(--radius-large);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.phone-screens-row figcaption {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.phone-screens-scene figcaption {
+  color: var(--text-muted);
+}
+@media (min-width: 1000px) {
+  .phone-screens-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 56px;
+    align-items: end;
+  }
+}
+@media (max-width: 999px) {
+  .phone-screens-row {
+    display: flex;
+    gap: 14px;
+    margin-inline: -20px;
+    padding: 1px 20px;
+    scroll-padding-inline: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .phone-screens-row::-webkit-scrollbar {
+    display: none;
+  }
+  .phone-screens-row figure {
+    flex: 0 0 209px;
+    scroll-snap-align: start;
+  }
+  .phone-screens-row .phone-screens-scene {
+    flex-basis: min(82vw, 322px);
+  }
+}
+@media (max-width: 380px) {
+  .phone-screens-row figure {
+    flex-basis: 192px;
+  }
+}

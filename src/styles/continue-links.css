@@ -1,0 +1,55 @@
+/* the end of a page: where to go next, one line each */
+.continue-links {
+  padding-block: clamp(56px, 6vw, 88px) clamp(64px, 7.5vw, 112px);
+}
+.continue-links a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: center;
+  padding: clamp(18px, 2.2vw, 30px) 0;
+  border-top: 1px solid var(--line);
+}
+.continue-links a:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.continue-links b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.6rem, 3.2vw, 2.7rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  transition: translate 0.45s var(--ease-out);
+}
+.continue-links span {
+  grid-row: 2;
+  color: var(--text-muted);
+}
+.continue-links .icon {
+  grid-area: 1/2/3/3;
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.6;
+}
+.continue-links a:hover .icon {
+  translate: 6px 0;
+}
+@media (pointer: fine) {
+  .continue-links a:hover b {
+    translate: 10px 0;
+  }
+}
+@media (min-width: 760px) {
+  .continue-links a {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+  }
+  .continue-links span {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .continue-links .icon {
+    grid-area: 1/3;
+  }
+}

@@ -1,0 +1,101 @@
+/* a line for each service, with a project where it was done */
+.services {
+  padding-block: clamp(44px, 5vw, 76px);
+}
+.service-list {
+  border-bottom: 1px solid var(--line);
+}
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 14px 18px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.service h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 115%;
+  font-size: clamp(1.45rem, 2.7vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.service-text p {
+  margin-top: 10px;
+  color: var(--text-muted);
+  max-width: 42ch;
+}
+.service-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 1;
+}
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s var(--ease-out);
+}
+.service-photo:hover img {
+  scale: 1.03;
+}
+.service-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+}
+.service-foot {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+.service-foot > div {
+  min-width: 0;
+}
+.service-examples {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.service-request {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+}
+@media (max-width: 380px) {
+  .service-request {
+    padding: 0 11px;
+    font-size: 0.96rem;
+  }
+  .service .text-link-small {
+    font-size: 0.96rem;
+    gap: 5px;
+  }
+}
+@media (min-width: 760px) {
+  .service {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(11.5rem, 3fr);
+    gap: clamp(24px, 3vw, 44px);
+    padding: clamp(24px, 2.4vw, 34px) 0;
+  }
+  .service-photo {
+    grid-area: 1/1;
+    aspect-ratio: 16/10;
+    border-radius: var(--radius-large);
+  }
+  .service-foot {
+    grid-column: auto;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    align-self: stretch;
+  }
+}

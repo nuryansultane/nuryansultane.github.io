@@ -1,0 +1,115 @@
+/* the technologies: a sphere to turn with the finger, and the whole list beside it */
+.stack {
+  padding-block: clamp(44px, 5vw, 76px);
+}
+.stack-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .stack-grid {
+    grid-template-columns: 6fr 6fr;
+  }
+}
+
+.sphere {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  justify-self: center;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.sphere:active {
+  cursor: grabbing;
+}
+.sphere::before {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  background: radial-gradient(circle at 35% 30%, rgba(79, 107, 255, 0.25), transparent 65%);
+}
+.sphere-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  will-change: transform, opacity;
+  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.4);
+}
+.sphere-item .logo {
+  width: 34px;
+  height: 34px;
+  color: var(--technology);
+}
+.sphere-item span {
+  position: absolute;
+  top: 100%;
+  margin-top: 5px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stack-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.stack-note {
+  max-width: 44ch;
+}
+.stack-heading {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.94rem;
+  transition:
+    border-color 0.3s,
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s;
+}
+.tag .logo {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transition:
+    color 0.3s,
+    transform 0.5s var(--ease-out);
+}
+.tag:hover {
+  border-color: var(--technology);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -16px var(--technology);
+}
+.tag:hover .logo {
+  color: var(--technology);
+  transform: rotate(-10deg) scale(1.15);
+}

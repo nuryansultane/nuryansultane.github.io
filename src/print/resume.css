@@ -1,0 +1,298 @@
+/*
+ * The résumé: one A4 page. The letters come one weight to a file: with the variable ones of the site a PDF keeps them as
+ * drawings, and the programs that read résumés understand those less well.
+ */
+@font-face {
+  font-family: 'Archivo';
+  font-weight: 700;
+  src: url('../../artwork/resume/fonts/archivo-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-weight: 800;
+  src: url('../../artwork/resume/fonts/archivo-800.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 400;
+  src: url('../../artwork/resume/fonts/plex-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 500;
+  src: url('../../artwork/resume/fonts/plex-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 600;
+  src: url('../../artwork/resume/fonts/plex-600.woff2') format('woff2');
+}
+
+:root {
+  --ink: #0e0f13;
+  --text: #24262d;
+  --muted: #6a6e7a;
+  --line: #e2e4ea;
+  --accent: #4f6bff;
+  --accent-text: #3a52f0;
+  --side-text: #d5d7df;
+  --side-muted: #9a9da8;
+  --side-accent: #a9b6ff;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  print-color-adjust: exact;
+}
+body {
+  display: grid;
+  grid-template-columns: 249px 1fr;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: #fff;
+  color: var(--text);
+  font:
+    400 12.2px/1.42 'IBM Plex Sans',
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* who, on the dark side */
+aside {
+  position: relative;
+  padding: 45px 28px 30px;
+  background: radial-gradient(150px 200px at 240px 25px, #2c3b92 0, transparent 100%), var(--ink);
+  color: var(--side-text);
+  font-size: 11.4px;
+}
+aside img {
+  display: block;
+  width: 145px;
+  height: 181px;
+  border-radius: 17px;
+  outline: 1.5px solid rgba(255, 255, 255, 0.16);
+  object-fit: cover;
+}
+aside h2 {
+  margin: 27px 0 11px;
+  color: var(--side-accent);
+  font: 700 9.8px 'Archivo';
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+aside h3 {
+  margin: 9px 0 6px;
+  color: var(--side-muted);
+  font-size: 10.6px;
+  font-weight: 400;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--side-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-filled {
+  fill: var(--side-accent);
+  stroke: none;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.technology {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 23px;
+  padding: 0 8px 0 7px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #eceef4;
+  font-size: 10.8px;
+}
+.logo {
+  width: 12px;
+  height: 12px;
+  fill: var(--technology);
+}
+.logo-outlined {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+/* its own colour, grey, is made for both themes of the site */
+.technology-github .logo {
+  fill: #fff;
+}
+
+.language {
+  display: flex;
+  justify-content: space-between;
+}
+.language span {
+  color: var(--side-muted);
+}
+.updated {
+  position: absolute;
+  bottom: 37px;
+  left: 28px;
+  color: #8b8f99;
+  font-size: 9.8px;
+}
+
+/* what, on the white one */
+main {
+  padding: 43px 41px 0 38px;
+}
+h1 {
+  color: var(--ink);
+  font: 800 34.5px/0.99 'Archivo';
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+h1 span {
+  display: block;
+  color: var(--accent);
+}
+.role {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 15.2px;
+  font-weight: 500;
+}
+.tools {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11.6px;
+}
+
+section {
+  margin-top: 14.5px;
+}
+main h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font: 700 10.2px 'Archivo';
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+main h2::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+main h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+article + article {
+  margin-top: 8.5px;
+}
+article header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+}
+main h3 {
+  color: var(--ink);
+  font-size: 12.8px;
+  font-weight: 600;
+}
+main h3 span {
+  color: var(--muted);
+  font-weight: 400;
+}
+article b {
+  flex: none;
+  color: var(--accent-text);
+  font-size: 10.8px;
+  font-weight: 500;
+}
+.about {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 10.9px;
+}
+.about a {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+main li {
+  position: relative;
+  margin-top: 2.5px;
+  padding-left: 14px;
+  font-size: 11.9px;
+  line-height: 1.4;
+}
+main li::before {
+  content: '';
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: 1.3px solid var(--accent);
+  border-radius: 50%;
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.lists li::before {
+  top: 0.68em;
+  width: 6px;
+  height: 0;
+  border: 0;
+  border-top: 1.5px solid var(--accent);
+  border-radius: 0;
+}

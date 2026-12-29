@@ -1,0 +1,53 @@
+/*
+ * The look, in four rules: the name on the opening is the only thing that shouts (capitals, extra wide); blue is for what can
+ * be pressed; the mono letters are for code; and light comes from a studio, never from a glow.
+ *
+ * tools/build.mjs joins these files, in this order, into assets/site.css. Each one styles one part of the page.
+ */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './technologies.css';
+
+/* small parts, used all over */
+@import './buttons.css';
+@import './links.css';
+@import './section-title.css';
+
+/* around every page */
+@import './header.css';
+@import './projects-panel.css';
+@import './phone-menu.css';
+@import './footer.css';
+@import './floating-buttons.css';
+@import './command-palette.css';
+@import './video-viewer.css';
+@import './toast.css';
+@import './cursor.css';
+
+/* the home page */
+@import './loader.css';
+@import './hero.css';
+@import './technology-strip.css';
+@import './project-cards.css';
+@import './service-band.css';
+@import './about.css';
+
+/* a project */
+@import './project-navigation.css';
+@import './tour.css';
+@import './device.css';
+@import './phone-screens.css';
+
+/* services and career */
+@import './services.css';
+@import './process.css';
+@import './career.css';
+@import './stack.css';
+@import './continue-links.css';
+
+@import './contact.css';
+
+/* last, because they have the last word */
+@import './code-reveal.css';
+@import './motion.css';

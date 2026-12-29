@@ -1,0 +1,34 @@
+{
+  "name": "nuryansultane-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfólio de Nuryan Sultane, programador full-stack em Moçambique",
+  "homepage": "https://nuryansultane.github.io/",
+  "author": "Nuryan Sultane",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node --test tests/browser/*.test.mjs",
+    "resume": "node tools/resume.mjs",
+    "share-images": "node tools/share-images.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "gsap": "3.12.5",
+    "lenis": "1.1.13",
+    "prettier": "3.10.3"
+  }
+}

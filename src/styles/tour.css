@@ -1,0 +1,347 @@
+/* a project in words and numbers, and then its screens, one step at a time (components/tour.js) */
+.tour {
+  padding-bottom: clamp(64px, 8vw, 110px);
+}
+.tour-head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 30px);
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.tour-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.tour-title h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 8.6vw, 6.2rem);
+}
+.tour-number {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding-bottom: 0.5em;
+}
+.title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* a name of two words: one line on the computer, one word per line on the phone */
+@media (min-width: 700px) {
+  .tour-title .is-long {
+    font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  }
+}
+
+.tour-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+@media (min-width: 760px) {
+  .tour-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+@media (min-width: 1000px) {
+  .tour-columns {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+  }
+}
+
+.tour-intro p {
+  max-width: 52ch;
+}
+.tour-intro > p:first-child {
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+  line-height: 1.5;
+}
+.tour-intro .tour-role {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.tour-role b {
+  color: var(--text);
+  font-weight: 600;
+}
+.tour-role a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.25s;
+}
+.tour-role a:hover {
+  color: var(--accent-text);
+}
+.tour-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tour-stack span {
+  font-size: 0.88rem;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+}
+.tour-visit {
+  margin-top: 18px;
+}
+
+.tour-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+.tour-numbers div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 12px 12px 0;
+}
+.tour-numbers div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.tour-numbers b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.tour-numbers span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.tour-highlights {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tour-highlights li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.tour-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.tour-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .tour-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: center;
+  }
+}
+.tour-stage {
+  position: relative;
+  z-index: 2;
+  perspective: 1600px;
+}
+
+.tour-steps {
+  display: flex;
+  flex-direction: column;
+}
+.tour-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.4s;
+}
+.tour-step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.tour-step:hover,
+.tour-step:focus-within,
+.tour-step.is-active {
+  color: var(--text);
+}
+.tour-step:has(:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.tour-step-number {
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  padding-top: 5px;
+  transition: color 0.4s;
+}
+.tour-step.is-active .tour-step-number {
+  color: var(--accent-text);
+}
+.tour-step h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 112%;
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.tour-step button {
+  display: block;
+  font: inherit;
+  font-stretch: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  outline: none;
+}
+.tour-step-text {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-out);
+}
+.tour-step.is-active .tour-step-text {
+  grid-template-rows: 1fr;
+}
+/* without scripts nobody opens the other steps: their texts are all there to read */
+@media (scripting: none) {
+  .tour-step-text {
+    grid-template-rows: 1fr;
+  }
+}
+.tour-step-text > p {
+  overflow: hidden;
+  min-height: 0;
+  color: var(--text-muted);
+  max-width: 44ch;
+  font-size: 0.98rem;
+}
+.tour-step-text > p::before {
+  content: '';
+  display: block;
+  height: 8px;
+}
+
+/* the time of each step runs along its line, and waits while someone is reading it */
+.tour-step-progress {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 2px;
+  width: 100%;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tour-step.is-active .tour-step-progress {
+  opacity: 1;
+}
+.tour-step-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* phones and tablets: the screen comes first and the steps are a row of cards under it; the screen follows the card */
+.card-dots {
+  display: none;
+}
+@media (max-width: 999px) {
+  .tour-steps {
+    order: 2;
+    flex-direction: row;
+    position: relative;
+    gap: 12px;
+    margin: 6px -20px 0;
+    padding: 2px 20px 4px;
+    scroll-padding-inline: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tour-steps::-webkit-scrollbar {
+    display: none;
+  }
+  .tour-step,
+  .tour-step:last-child {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    width: min(80vw, 360px);
+    align-content: start;
+    padding: 15px 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+  }
+  .tour-step.is-active,
+  .tour-step.is-active:last-child {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  }
+  .tour-step .tour-step-text {
+    grid-template-rows: 1fr;
+  }
+  .tour-step .tour-step-progress {
+    left: 14px;
+    right: 14px;
+    width: auto;
+  }
+
+  .card-dots:not([hidden]) {
+    order: 3;
+    display: flex;
+    justify-content: center;
+    margin: -3px 0 -17px;
+  }
+  /* a small dot with room around it for a finger */
+  .card-dots button {
+    padding: 17px 5px;
+  }
+  .card-dots button::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    transition:
+      width 0.3s var(--ease-out),
+      background-color 0.3s;
+  }
+  .card-dots .is-active::before {
+    width: 22px;
+    background: var(--accent-text);
+  }
+}

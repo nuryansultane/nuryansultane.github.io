@@ -1,0 +1,117 @@
+/* the map of the site: the pages, the projects and the links, and a last line with the way back up */
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+.site-footer .container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 24px;
+  padding-block: 44px calc(32px + env(safe-area-inset-bottom, 0px));
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.footer-about,
+.footer-links,
+.footer-base {
+  grid-column: 1/-1;
+}
+.footer-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.footer-heading {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.footer-links .footer-heading {
+  grid-column: 1/-1;
+}
+
+.site-footer a,
+.footer-action {
+  gap: 6px;
+  transition: color 0.25s;
+}
+.site-footer nav a,
+.footer-links a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 40px;
+}
+.site-footer nav a:hover,
+.site-footer nav a[aria-current='page'],
+.footer-links a:hover,
+.footer-action:hover {
+  color: var(--text);
+}
+.site-footer .icon {
+  width: 14px;
+  height: 14px;
+}
+.footer-links a:hover .icon {
+  translate: 2px -2px;
+}
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+.footer-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.footer-shortcuts {
+  gap: 8px;
+}
+.footer-action:hover .icon {
+  translate: 0 -2px;
+}
+
+@media (pointer: coarse) {
+  .site-footer nav a,
+  .footer-links a,
+  .footer-action {
+    min-height: 44px;
+  }
+  .footer-shortcuts {
+    display: none;
+  }
+}
+@media (min-width: 760px) {
+  .site-footer .container {
+    grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr));
+    padding-top: 60px;
+  }
+  .footer-about,
+  .footer-links {
+    grid-column: auto;
+  }
+  .footer-links {
+    display: block;
+  }
+}
+@media (min-width: 760px) and (pointer: fine) {
+  .site-footer nav a,
+  .footer-links a {
+    min-height: 32px;
+  }
+}

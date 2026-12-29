@@ -1,0 +1,10 @@
+# gerado por `npm run build`
+/*.html
+/sitemap.xml
+/assets/site.css
+/assets/site.js
+/assets/vendor/
+# ficheiros grandes ou de outras ferramentas
+/artwork/
+/media/
+package-lock.json
